@@ -1023,88 +1023,53 @@ const DEFAULT_NO_PRODUCT_IMG = "Screenshot 2026-10-22 094639.png";
    รวมรูปภาพ PES ID #1 ถึง #100
    ========================================================== */
 const customPesImages = {
-    2: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
-    3: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     4: "PES 32.png",
-    5: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     6: "PES 21.png",
-    7: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     8: "PES 22.png",
-    9: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
-    10: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     11: "PES 16 400.png",
     12: "PES 25.png",
-    13: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     14: "PES 77 389.png",
-    15: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     16: "PES_79.png",
     17: "PES 29.png",
-    18: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     19: "PES 34.png",
     20: "PES 41.png",
-    21: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
-    22: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     23: "PES 87 389.png",
     24: "PES 43.png",
-    25: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
-    26: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
-    27: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     28: "PES 47.png",
-    29: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     30: "PES 49.png",
-    31: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     32: "PES 59.png",
-    33: "8f3828ec-b269-4d89-913e-e3d881e246bc.jpg",
     34: "PES 61.png",
 };
 
 /* ==========================================================
-   ฐานข้อมูลตั้งค่าไอดี PES 1-35 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
+   ฐานข้อมูลตั้งค่าไอดี PES 1-16 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
    ========================================================== */
 const pesDatabase = {
-    2: { code: "PES 3", gold: "0", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    3: { code: "PES 19", gold: "0", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     4: { code: "PES 32", gold: "4,720", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    5: { code: "PES 20", gold: "3,600", price: "289 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     6: { code: "PES 21", gold: "4,660", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    7: { code: "PES 12", gold: "4,920", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     8: { code: "PES 22", gold: "4,760", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    9: { code: "PES 23", gold: "4,930", price: "289 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    10: { code: "PES 24", gold: "0", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     11: { code: "PES 16", gold: "4,590", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     12: { code: "PES 25", gold: "4,630", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    13: { code: "PES 26", gold: "4,460", price: "255 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     14: { code: "PES 77", gold: "4,830", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    15: { code: "PES 28", gold: "4,520", price: "230 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     16: { code: "PES 79", gold: "4,860", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     17: { code: "PES 29", gold: "4,290", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    18: { code: "PES 33", gold: "5,200", price: "319 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     19: { code: "PES 34", gold: "4,920", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     20: { code: "PES 41", gold: "4,320", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    21: { code: "PES 42", gold: "0", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    22: { code: "PES 86", gold: "5,500", price: "269 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     23: { code: "PES 87", gold: "4,750", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     24: { code: "PES 43", gold: "4,190", price: "220 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    25: { code: "PES 44", gold: "4,230", price: "250 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    26: { code: "PES 45", gold: "0", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    27: { code: "PES 46", gold: "4,960", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     28: { code: "PES 47", gold: "4,550", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    29: { code: "PES 48", gold: "4,345", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     30: { code: "PES 49", gold: "4,290", price: "220 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    31: { code: "PES 58", gold: "4,670", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     32: { code: "PES 59", gold: "4,695", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    33: { code: "PES 60", gold: "0", price: "ไม่มีสินค้า ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     34: { code: "PES 61", gold: "4,440", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    35: { code: "PES 62", gold: "5,175", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
 };
 
-// สร้างการ์ด PES #1 - #35 และจัดเรียงอัตโนมัติ
+// สร้างการ์ด PES #1 - #16 และจัดเรียงอัตโนมัติ
 function generatePesCards() {
     const container = document.getElementById("pesIdGrid");
     if (!container) return;
     
     let items = [];
-    for (let i = 1; i <= 35; i++) {
+    for (let i = 1; i <= 16; i++) {
         const customImg = customPesImages[i];
         const data = pesDatabase[i] || {};
         
