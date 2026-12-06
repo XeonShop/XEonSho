@@ -1020,7 +1020,7 @@ footer span { color: #ffe000; }
 const DEFAULT_NO_PRODUCT_IMG = "Screenshot 2026-10-22 094639.png";
 
 /* ==========================================================
-   รวมรูปภาพ PES ID #1 ถึง #100
+   รวมรูปภาพ PES ID #1 ถึง #38
    ========================================================== */
 const customPesImages = {
     1: "PES 1 V2.png",
@@ -1064,7 +1064,7 @@ const customPesImages = {
 };
 
 /* ==========================================================
-   ฐานข้อมูลตั้งค่าไอดี PES 1-100 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
+   ฐานข้อมูลตั้งค่าไอดี PES 1-38 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
    ========================================================== */
 const pesDatabase = {
     1: { code: "PES 1 V2", gold: "4,720", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
@@ -1105,9 +1105,10 @@ const pesDatabase = {
     36: { code: "PES 75", gold: "4,440", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     37: { code: "PES 79", gold: "4,440", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     38: { code: "PES 98 V2", gold: "4,440", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+    
 };
 
-// สร้างการ์ด PES #1 - #100 และจัดเรียงอัตโนมัติ
+// สร้างการ์ด PES #1 - #38 และจัดเรียงอัตโนมัติ
 function generatePesCards() {
     const container = document.getElementById("pesIdGrid");
     if (!container) return;
