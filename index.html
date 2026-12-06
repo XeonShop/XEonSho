@@ -1020,7 +1020,7 @@ footer span { color: #ffe000; }
 const DEFAULT_NO_PRODUCT_IMG = "Screenshot 2026-10-22 094639.png";
 
 /* ==========================================================
-   รวมรูปภาพ PES ID #1 ถึง #38
+   รวมรูปภาพ PES ID #1 ถึง #100
    ========================================================== */
 const customPesImages = {
     1: "PES 1 V2.png",
@@ -1061,6 +1061,7 @@ const customPesImages = {
     36: "PES 75.png",
     37: "PES 79.png",
     38: "PES 98 V2.png",
+    
 };
 
 /* ==========================================================
@@ -1114,7 +1115,7 @@ function generatePesCards() {
     if (!container) return;
     
     let items = [];
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 1; i <= 38; i++) {
         const customImg = customPesImages[i];
         const data = pesDatabase[i] || {};
         
