@@ -1064,11 +1064,11 @@ const customPesImages = {
 };
 
 /* ==========================================================
-   ฐานข้อมูลตั้งค่าไอดี PES 1-16 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
+   ฐานข้อมูลตั้งค่าไอดี PES 1-38 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
    ========================================================== */
 const pesDatabase = {
-    1: { code: "PES 1 V2.png", gold: "4,720", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    2: { code: "PES 21", gold: "4,660", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+    1: { code: "PES 1 V2", gold: "4,720", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+    2: { code: "PES 10 SS V2", gold: "4,660", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     3: { code: "PES 22", gold: "4,760", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     4: { code: "PES 16", gold: "4,590", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     5: { code: "PES 25", gold: "4,630", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
@@ -1107,7 +1107,7 @@ const pesDatabase = {
     38: { code: "PES 61", gold: "4,440", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
 };
 
-// สร้างการ์ด PES #1 - #16 และจัดเรียงอัตโนมัติ
+// สร้างการ์ด PES #1 - #38 และจัดเรียงอัตโนมัติ
 function generatePesCards() {
     const container = document.getElementById("pesIdGrid");
     if (!container) return;
