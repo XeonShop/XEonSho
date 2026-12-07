@@ -804,7 +804,40 @@ footer span { color: #ffe000; }
     </div>
 </header>
 
-<section class="hero">
+.hero.home-cover {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 80px);
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: url("home-background.webp") center / cover no-repeat;
+}
+
+.home-cover-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.16);
+}
+
+.home-cover-title {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: clamp(48px, 9vw, 112px);
+    font-weight: 900;
+    text-align: center;
+}
+
+.home-cover-title span {
+    color: #28c8ff;
+}
     <div class="hero-content">
         <div class="badge">🔥 XEON FINNIX</div>
         <h1>ร้านค้า Roblox และ PES <span>ครบจบในที่เดียว</span></h1>
@@ -912,6 +945,52 @@ footer span { color: #ffe000; }
     </div>
 </div>
 
+/* หน้าแรก */
+.hero.home-cover {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100svh - 80px);
+    margin: 0;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+
+    /* รูปพื้นหลังหน้าเว็บ */
+    background: #090909 url("home-background.webp")
+                center center / cover no-repeat;
+}
+
+.home-cover-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .16);
+}
+
+.home-cover-title {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: clamp(48px, 9vw, 112px);
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, .65);
+}
+
+.home-cover-title span {
+    color: #28c8ff;
+}
+
+@media (max-width: 600px) {
+    .hero.home-cover {
+        min-height: calc(100svh - 72px);
+        background-position: center;
+    }
+}
 <!-- POPUP ซูมรูปภาพใหญ่ (LIGHTBOX) -->
 <div class="zoom-modal" id="zoomModal" onclick="closeZoom()">
     <span class="zoom-close" onclick="closeZoom()">&times;</span>
