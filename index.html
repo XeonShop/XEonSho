@@ -1,1024 +1,15 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="Xeon Finnix ร้านค้าออนไลน์สำหรับสินค้า Roblox และ PES">
-
-<title>Xeon Finnix | ร้านค้า Roblox และ PES</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    font-family: Arial, Tahoma, sans-serif;
-    background: #050505;
-    color: white;
-}
-
-button, input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-/* HEADER */
-header {
-    min-height: 80px;
-    background: #080808;
-    border-bottom: 2px solid #ffe000;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.navbar {
-    width: 1150px;
-    max-width: 94%;
-    min-height: 78px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.logo {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #ffe000;
-}
-
-.logo-name {
-    font-size: 24px;
-    font-weight: bold;
-    color: #ffe000;
-    margin-right: auto;
-}
-
-.logo-name span {
-    color: #28c8ff;
-}
-
-.search-button,
-.mobile-menu-button {
-    width: 45px;
-    height: 45px;
-    border: 2px solid #28c8ff;
-    border-radius: 10px;
-    background: #111;
-    color: #28c8ff;
-    font-size: 22px;
-}
-
-.search-button:hover,
-.mobile-menu-button:hover {
-    background: #28c8ff;
-    color: #000;
-}
-
-.mobile-menu-button {
-    display: none;
-}
-
-.menu {
-    display: flex;
-    gap: 5px;
-}
-
-.menu button {
-    border: 0;
-    background: transparent;
-    color: white;
-    padding: 10px;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.menu button:hover {
-    color: #ffe000;
-}
-
-/* SEARCH */
-.search-box {
-    display: none;
-    position: absolute;
-    right: 3%;
-    top: 72px;
-    width: 320px;
-    max-width: 94vw;
-    padding: 12px;
-    background: #101010;
-    border: 2px solid #28c8ff;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px #000;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 12px;
-    background: #050505;
-    border: 1px solid #444;
-    border-radius: 8px;
-    color: white;
-    outline: none;
-}
-
-.search-box button {
-    width: 100%;
-    margin-top: 8px;
-    padding: 10px;
-    border: 0;
-    border-radius: 8px;
-    background: #ffe000;
-    color: #000;
-    font-weight: bold;
-}
-
-/* HERO */
-.hero {
-    width: 1100px;
-    max-width: 94%;
-    min-height: 330px;
-    margin: 35px auto;
-    border: 2px solid #28c8ff;
-    border-radius: 18px;
-    background:
-        radial-gradient(circle at 80% 20%, #ffe00025, transparent 30%),
-        linear-gradient(120deg, #080808, #111820);
-    display: flex;
-    align-items: center;
-}
-
-.hero-content {
-    padding: 45px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 7px 18px;
-    margin-bottom: 15px;
-    border: 1px solid #ffe000;
-    border-radius: 30px;
-    color: #ffe000;
-    font-weight: bold;
-}
-
-.hero h1 {
-    font-size: 55px;
-    line-height: 1.1;
-}
-
-.hero h1 span {
-    color: #ffe000;
-}
-
-.hero p {
-    margin-top: 15px;
-    color: #ccc;
-    line-height: 1.7;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 25px;
-    flex-wrap: wrap;
-}
-
-.hero-buttons button {
-    padding: 12px 22px;
-    border: 0;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.yellow { background: #ffe000; color: #000; }
-.blue { background: #28c8ff; color: #001018; }
-.dark { background: #111; color: white; border: 1px solid #444 !important; }
-
-/* CONTENT */
-.container {
-    width: 1100px;
-    max-width: 94%;
-    margin: 40px auto;
-}
-
-.title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    gap: 12px;
-}
-
-.title h2 { font-size: 30px; }
-.title span { color: #28c8ff; }
-
-/* CATEGORY */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.card {
-    position: relative;
-    border-radius: 16px;
-    text-align: center;
-    padding: 40px 15px;
-    transition: .2s;
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-    border: 2px solid #ffe000;
-}
-
-.card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    z-index: 1;
-}
-
-.card > * {
-    position: relative;
-    z-index: 2;
-}
-
-.card.roblox-card {
-    background-image: url('Roblox_Logo_2025.png');
-}
-
-.card.pes-card {
-    background-image: url('6378d4098d29f695939c3e370dee6dc9c859dd18b33919250982f7e8c5db519d_600.webp');
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #28c8ff;
-}
-
-.icon {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 15px;
-    border: 3px solid #ffe000;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #ffe000;
-    font-size: 25px;
-    font-weight: bold;
-    background: #000;
-}
-
-.game-icon {
-    overflow: hidden;
-    padding: 0;
-}
-
-.game-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.card h3 { font-size: 21px; color: #fff; text-shadow: 0 2px 4px #000; }
-.card p { color: #ddd; margin: 7px 0 15px; text-shadow: 0 1px 3px #000; }
-
-.card a {
-    display: inline-block;
-    padding: 9px 18px;
-    border-radius: 7px;
-    background: #28c8ff;
-    color: #001018;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-/* POPUP */
-.popup-bg {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #000c;
-    z-index: 3000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.popup {
-    width: 550px;
-    max-width: 95%;
-    max-height: 90vh;
-    overflow: auto;
-    background: #0b1016;
-    border: 2px solid #ffe000;
-    border-radius: 17px;
-    padding: 22px;
-}
-
-.popup-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 15px;
-}
-
-.popup-title h2 { color: #ffe000; }
-
-.close-button {
-    flex-shrink: 0;
-    width: 35px;
-    height: 35px;
-    border: 0;
-    border-radius: 50%;
-    background: #222;
-    color: white;
-    font-size: 20px;
-}
-
-/* สไตล์ป๊อปอัพรายละเอียดไอดี */
-.detail-content-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.detail-image-box {
-    width: 100%;
-    height: 200px;
-    background: #000;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    position: relative;
-    border: 1px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.detail-image-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.detail-info-box {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.info-row {
-    background: #111820;
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.info-row span:first-child { color: #aaa; font-size: 14px; }
-.info-row span:last-child { color: #28c8ff; font-weight: bold; font-size: 16px; }
-
-.popup-price-tag {
-    background: #111;
-    border: 1px solid #28c8ff;
-    border-radius: 10px;
-    text-align: center;
-    padding: 12px;
-    margin-bottom: 15px;
-}
-
-.popup-price-tag .p-label { color: #aaa; font-size: 13px; }
-.popup-price-tag .p-val { color: #28ff55; font-size: 24px; font-weight: bold; margin-top: 3px; }
-
-.popup-features {
-    background: #111820;
-    border: 1px solid #333;
-    border-radius: 10px;
-    padding: 12px 15px;
-    margin-bottom: 15px;
-    color: #ccc;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.popup-features b { color: #28c8ff; display: block; margin-bottom: 5px; }
-
-.contact-buy {
-    width: 100%;
-    padding: 12px;
-    border: 0;
-    border-radius: 8px;
-    background: #28c8ff;
-    color: #001018;
-    font-weight: bold;
-    font-size: 16px;
-}
-.contact-buy:hover { background: #ffe000; }
-
-/* IMAGE ZOOM / LIGHTBOX */
-.zoom-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.9);
-    z-index: 5000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.zoom-modal img {
-    max-width: 90vw;
-    max-height: 85vh;
-    border: 2px solid #ffe000;
-    border-radius: 10px;
-    box-shadow: 0 0 25px rgba(255, 224, 0, 0.3);
-    object-fit: contain;
-}
-
-.zoom-close {
-    position: absolute;
-    top: 20px;
-    right: 25px;
-    color: #ffe000;
-    font-size: 40px;
-    font-weight: bold;
-    cursor: pointer;
-    line-height: 1;
-}
-
-.zoom-close:hover {
-    color: #28c8ff;
-}
-
-/* CONTACT */
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    margin-bottom: 10px;
-    background: #111820;
-    border: 1px solid #333;
-    border-radius: 10px;
-    color: white;
-    text-decoration: none;
-}
-
-.contact-item:hover { border-color: #28c8ff; }
-
-.contact-icon {
-    width: 45px;
-    height: 45px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #ffe000;
-    color: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-}
-
-/* GAME PAGES */
-.game-page {
-    display: none;
-    width: 1100px;
-    max-width: 94%;
-    margin: 40px auto 70px;
-}
-
-.game-page.active { display: block; }
-
-.game-page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-}
-
-.game-page-header h2 { font-size: 32px; }
-.game-page-header h2 span { color: #28c8ff; }
-
-.back-button {
-    border: 1px solid #28c8ff;
-    background: #111;
-    color: #28c8ff;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.back-button:hover {
-    background: #28c8ff;
-    color: #001018;
-}
-
-.id-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.id-card {
-    background: linear-gradient(180deg, #111, #070707);
-    border: 1px solid #333;
-    border-radius: 14px;
-    padding: 18px;
-    transition: .2s;
-    min-width: 0;
-}
-
-.id-card:hover {
-    transform: translateY(-4px);
-    border-color: #ffe000;
-}
-
-.id-card .id-image {
-    width: 100%;
-    height: 190px;
-    background: #000;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 14px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #222;
-}
-
-.id-card .id-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.3s;
-}
-
-.id-card .id-image:hover img {
-    transform: scale(1.05);
-}
-
-.id-card h3 { font-size: 20px; margin-bottom: 6px; }
-.id-card p { color: #999; line-height: 1.6; }
-.id-card .id-price { color: #ffe000; font-weight: bold; margin-top: 8px; }
-
-.id-card button {
-    width: 100%;
-    margin-top: 12px;
-    padding: 10px;
-    border: 0;
-    border-radius: 7px;
-    background: #28c8ff;
-    color: #001018;
-    font-weight: bold;
-}
-
-.id-card button:hover { background: #ffe000; }
-
-/* ROBLOX MAPS */
-.map-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.map-card {
-    background: linear-gradient(180deg, #111, #070707);
-    border: 2px solid #ffe000;
-    border-radius: 16px;
-    padding: 15px;
-    transition: .2s;
-    min-width: 0;
-}
-
-.map-card:hover {
-    transform: translateY(-5px);
-    border-color: #28c8ff;
-}
-
-.map-card .map-image {
-    height: 170px;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 10px;
-    margin-bottom: 13px;
-    background: #000;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.map-card .map-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    transition: transform 0.3s;
-}
-
-.map-card .map-image:hover img {
-    transform: scale(1.05);
-}
-
-.map-card h3 { color: #ffe000; font-size: 20px; margin-bottom: 7px; }
-.map-card p { color: #aaa; line-height: 1.5; margin-bottom: 13px; }
-
-.map-card button {
-    width: 100%;
-    padding: 11px;
-    border: 0;
-    border-radius: 8px;
-    background: #28c8ff;
-    color: #001018;
-    font-weight: bold;
-}
-
-.map-card button:hover { background: #ffe000; }
-
-.map-products-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 30px 0 18px;
-}
-
-.map-products-heading h3 { font-size: 25px; color: #ffe000; }
-
-.map-empty {
-    color: #aaa;
-    background: #111;
-    border: 1px dashed #555;
-    border-radius: 12px;
-    padding: 22px;
-    text-align: center;
-    grid-column: 1 / -1;
-}
-
-/* FOOTER */
-footer {
-    margin-top: 60px;
-    padding: 30px;
-    border-top: 1px solid #222;
-    text-align: center;
-    color: #777;
-}
-
-footer span { color: #ffe000; }
-
-/* SCROLL BUTTONS */
-.scroll-controls {
-    position: fixed;
-    right: 18px;
-    bottom: 20px;
-    z-index: 900;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.scroll-controls button {
-    width: 44px;
-    height: 44px;
-    border: 1px solid #28c8ff;
-    border-radius: 50%;
-    background: #101010ee;
-    color: #28c8ff;
-    font-size: 21px;
-    box-shadow: 0 3px 12px #0008;
-}
-
-.scroll-controls button:hover {
-    background: #28c8ff;
-    color: #000;
-}
-
-/* MOBILE */
-@media (max-width: 900px) {
-    .menu { display: none; }
-    .mobile-menu-button { display: block; }
-
-    .menu.mobile-open {
-        display: flex;
-        position: absolute;
-        top: 78px;
-        left: 3%;
-        right: 3%;
-        flex-direction: column;
-        gap: 0;
-        padding: 10px;
-        background: #101010;
-        border: 1px solid #ffe000;
-        border-radius: 12px;
-        box-shadow: 0 10px 25px #000b;
-    }
-
-    .menu.mobile-open button {
-        text-align: left;
-        padding: 14px;
-        border-radius: 7px;
-    }
-
-    .products, .map-grid, .id-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero h1 { font-size: 42px; }
-}
-
-@media (max-width: 600px) {
-    .navbar { gap: 9px; }
-    .logo { width: 45px; height: 45px; }
-    .logo-name { font-size: 18px; }
-    .hero { min-height: 0; }
-    .hero-content { padding: 25px; }
-    .hero h1 { font-size: 34px; }
-    .title h2 { font-size: 24px; }
-
-    .cards, .products, .map-grid, .id-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .search-box { right: 3%; width: 94%; }
-    .scroll-controls { right: 12px; bottom: 12px; }
-    .popup { padding: 16px; }
-    .detail-content-grid { grid-template-columns: 1fr; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="navbar">
-        <img src="Screenshot 2026-10-22 180144.png" class="logo" alt="Xeon Finnix" onclick="zoomImage(this.src)">
-
-        <div class="logo-name">
-            Xeon<span>Finnix</span>
-        </div>
-
-        <button class="search-button" type="button" onclick="toggleSearch()" aria-label="ค้นหาสินค้า">🔍</button>
-        <button class="mobile-menu-button" id="mobileMenuButton" type="button" onclick="toggleMobileMenu()" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
-
-        <nav class="menu">
-            <button type="button" onclick="goProducts()">🛒 สินค้า</button>
-            <button type="button" onclick="openPopup('guidePopup')">📖 วิธีซื้อสินค้า</button>
-            <button type="button" onclick="openPopup('contactPopup')">📞 ช่องทางการติดต่อ</button>
-        </nav>
-
-        <div class="search-box" id="searchBox">
-            <input id="searchInput" type="text" placeholder="ค้นหาสินค้า..." aria-label="ค้นหาสินค้า">
-            <button type="button" onclick="searchProduct()">ค้นหา</button>
-        </div>
-    </div>
-</header>
-
-<section class="hero">
-    <div class="hero-content">
-        <div class="badge">🔥 XEON FINNIX</div>
-        <h1>ร้านค้า Roblox และ PES <span>ครบจบในที่เดียว</span></h1>
-        <p>ร้านค้าออนไลน์สำหรับสินค้าเกม ซื้อสินค้าได้ง่าย ติดต่อร้านได้โดยตรง รวดเร็วและสะดวก</p>
-        <div class="hero-buttons">
-            <button class="blue" onclick="openPopup('guidePopup')">📖 วิธีซื้อสินค้า</button>
-            <button class="dark" onclick="openPopup('contactPopup')">📞 ติดต่อร้าน</button>
-        </div>
-    </div>
-</section>
-
-<section class="container">
-    <div class="title">
-        <h2>หมวดหมู่สินค้า</h2>
-        <span>SHOP</span>
-    </div>
-
-    <div class="cards">
-        <div class="card roblox-card">
-            <div class="icon game-icon">
-                <img src="Roblox_Logo_2025.png" alt="Roblox" onclick="zoomImage(this.src)">
-            </div>
-            <h3>ROBLOX</h3>
-            <p>สินค้า Roblox</p>
-            <a href="javascript:void(0)" onclick="showGamePage('robloxPage')">ดูสินค้า</a>
-        </div>
-
-        <div class="card pes-card">
-            <div class="icon game-icon">
-                <img src="6378d4098d29f695939c3e370dee6dc9c859dd18b33919250982f7e8c5db519d_600.webp" alt="PES" onclick="zoomImage(this.src)">
-            </div>
-            <h3>PES</h3>
-            <p>สินค้าและบริการเกม PES</p>
-            <a href="javascript:void(0)" onclick="showGamePage('pesPage')">ดูสินค้า</a>
-        </div>
-    </div>
-</section>
-
-<section class="container" id="products" style="display: none;">
-    <div class="products" id="productGrid">
-    </div>
-</section>
-
-<!-- POPUP รายละเอียดสินค้า (ทั่วไป) -->
-<div class="popup-bg" id="detailPopup" role="dialog" aria-modal="true" aria-label="รายละเอียดสินค้า">
-    <div class="popup">
-        <div class="popup-title">
-            <h2 id="detailTitle">รายละเอียดสินค้า</h2>
-            <button class="close-button" onclick="closePopup('detailPopup')" aria-label="ปิด">×</button>
-        </div>
-
-        <div class="detail-image" onclick="zoomImage(document.getElementById('detailImage').src)" style="width:100%; height:250px; background:#000; border-radius:10px; overflow:hidden; margin-bottom:15px; cursor:pointer; position:relative; display:flex; align-items:center; justify-content:center; border:1px solid #333;">
-            <img id="detailImage" src="" alt="รูปสินค้า" style="width:100%; height:100%; object-fit:contain;">
-        </div>
-
-        <div class="detail-description" id="detailDescription" style="color:#ccc; line-height:1.8; white-space:pre-line;"></div>
-
-        <button class="contact-buy" style="margin-top:15px;" onclick="closePopup('detailPopup');openPopup('contactPopup')">
-            📞 ติดต่อเพื่อสั่งซื้อ
-        </button>
-    </div>
-</div>
-
-<!-- POPUP รายละเอียดไอดี PES -->
-<div class="popup-bg" id="pesDetailPopup" role="dialog" aria-modal="true" aria-label="รายละเอียดไอดี PES">
-    <div class="popup">
-        <div class="popup-title">
-            <h2>🎮 รายละเอียดไอดี</h2>
-            <button class="close-button" onclick="closePopup('pesDetailPopup')" aria-label="ปิด">×</button>
-        </div>
-
-        <div class="detail-content-grid">
-            <div class="detail-image-box" onclick="zoomImage(document.getElementById('pesDetailImg').src)">
-                <img id="pesDetailImg" src="" alt="รูปไอดี PES">
-            </div>
-            <div class="detail-info-box">
-                <div class="info-row">
-                    <span>รหัสไอดี :</span>
-                    <span id="pesCode">PES 1</span>
-                </div>
-                <div class="info-row">
-                    <span>ทอง :</span>
-                    <span id="pesGold">0</span>
-                </div>
-                <div style="background:#111820; border:1px solid #333; border-radius:8px; padding:10px 12px; margin-top:auto;">
-                    <span style="color:#aaa; font-size:13px;">สถานะ:</span>
-                    <span style="color:#28ff55; font-weight:bold; display:block; margin-top:2px;">พร้อมจำหน่าย</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="popup-price-tag">
-            <div class="p-label">ราคาเพียง</div>
-            <div class="p-val" id="pesPrice">สอบถามราคา</div>
-        </div>
-
-        <div class="popup-features">
-            <b>🎮 รายละเอียดเกมเปส :</b>
-            <div id="pesFeaturesText">- ไอดีสะอาด<br>- ไทยแท้<br>- ระบบ AD<br>- ล็อก 10</div>
-        </div>
-
-        <button class="contact-buy" onclick="closePopup('pesDetailPopup');openPopup('contactPopup')">
-            🛒 สั่งซื้อไอดีนี้
-        </button>
-    </div>
-</div>
-
-<!-- POPUP ซูมรูปภาพใหญ่ (LIGHTBOX) -->
-<div class="zoom-modal" id="zoomModal" onclick="closeZoom()">
-    <span class="zoom-close" onclick="closeZoom()">&times;</span>
-    <img id="zoomImage" src="" alt="ขยายรูปภาพ">
-</div>
-
-<!-- POPUP ช่องทางติดต่อ -->
-<div class="popup-bg" id="contactPopup" role="dialog" aria-modal="true" aria-label="ช่องทางการติดต่อ">
-    <div class="popup">
-        <div class="popup-title">
-            <h2>📞 ช่องทางการติดต่อ</h2>
-            <button class="close-button" onclick="closePopup('contactPopup')" aria-label="ปิด">×</button>
-        </div>
-
-        <a class="contact-item" href="https://www.facebook.com/profile.php?id=61594260961934&locale=th_TH" target="_blank" rel="noopener noreferrer">
-            <div class="contact-icon" style="background: #1877f2; color: #fff;">FB</div>
-            <div>
-                <b>Facebook</b><br>
-                <small>ติดต่อผ่าน Facebook ของเรา</small>
-            </div>
-        </a>
-
-        <a class="contact-item" href="https://www.instagram.com/xeon_finnix/" target="_blank" rel="noopener noreferrer">
-            <div class="contact-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff;">IG</div>
-            <div>
-                <b>Instagram</b><br>
-                <small>ติดต่อผ่าน Instagram</small>
-            </div>
-        </a>
-    </div>
-</div>
-
-<!-- POPUP วิธีซื้อสินค้า -->
-<div class="popup-bg" id="guidePopup" role="dialog" aria-modal="true" aria-label="วิธีซื้อสินค้า">
-    <div class="popup">
-        <div class="popup-title">
-            <h2>📖 วิธีซื้อสินค้า</h2>
-            <button class="close-button" onclick="closePopup('guidePopup')" aria-label="ปิด">×</button>
-        </div>
-
-        <ol style="padding-left:25px;line-height:2;color:#ddd">
-            <li>เลือกสินค้าที่ต้องการ</li>
-            <li>กด “ดูรายละเอียด”</li>
-            <li>ตรวจสอบข้อมูล รหัส, ทอง และราคา</li>
-            <li>กด “สั่งซื้อไอดีนี้” เพื่อติดต่อร้านค้า</li>
-            <li>แจ้งรหัสไอดีที่ต้องการกับทางร้าน</li>
-        </ol>
-    </div>
-</div>
-
-<!-- หน้า ROBLOX -->
-<section class="game-page" id="robloxPage">
-    <div class="game-page-header">
-        <h2>ROBLOX <span>หมวดหมู่แมพ</span></h2>
-        <button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button>
-    </div>
-
-    <div class="map-grid" id="robloxMapGrid">
-        <div class="map-card">
-            <div class="map-image" onclick="zoomImage(this.querySelector('img').src)"><img src="images/maps/egg-map.jpg" alt="แมพเอาไข่"></div>
-            <h3>แมพเอาไข่</h3>
-            <p>สินค้าและไอเทมจากแมพนี้</p>
-            <button onclick="showMapProducts('egg')">ดูสินค้าในแมพ</button>
-        </div>
-        <div class="map-card">
-            <div class="map-image" onclick="zoomImage(this.querySelector('img').src)"><img src="images/maps/grow-a-garden.jpg" alt="Grow a Garden"></div>
-            <h3>Grow a Garden</h3>
-            <p>สินค้าและไอเทมจากแมพนี้</p>
-            <button onclick="showMapProducts('garden')">ดูสินค้าในแมพ</button>
-        </div>
-    </div>
-
-    <div id="mapProducts" style="display:none">
-        <div class="map-products-heading">
-            <h3 id="mapProductTitle">สินค้าในแมพ</h3>
-            <button class="back-button" onclick="backToMaps()">← กลับไปเลือกแมพ</button>
-        </div>
-        <div class="id-grid" id="mapProductGrid"></div>
-    </div>
-</section>
-
-<!-- หน้า PES -->
-<section class="game-page" id="pesPage">
-    <div class="game-page-header">
-        <h2>PES <span>ไอดี</span></h2>
-        <button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button>
-    </div>
-
-    <div class="id-grid" id="pesIdGrid"></div>
-</section>
-
-<footer>
-    © 2026 <span>Xeon Finnix</span> — All Rights Reserved
-</footer>
-
-<!-- ปุ่มเลื่อนขึ้นและลง -->
-<div class="scroll-controls" aria-label="ปุ่มเลื่อนหน้าเว็บ">
-    <button type="button" onclick="scrollToTop()" aria-label="เลื่อนขึ้นด้านบน" title="เลื่อนขึ้น">↑</button>
-    <button type="button" onclick="scrollToBottom()" aria-label="เลื่อนลงด้านล่าง" title="เลื่อนลง">↓</button>
-</div>
-
-<script>
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050505"><meta name="description" content="Xeon Finnix ร้านค้าออนไลน์สำหรับสินค้า Roblox และ PES"><title>Xeon Finnix | ร้านค้า Roblox และ PES</title><style>*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;scroll-padding-top:90px;}body{font-family:Arial,Tahoma,sans-serif;background:#050505;color:white;}button,input{font:inherit;}button{cursor:pointer;}header{min-height:80px;background:#080808;border-bottom:2px solid #ffe000;position:sticky;top:0;z-index:1000;}.navbar{width:1150px;max-width:94%;min-height:78px;margin:auto;display:flex;align-items:center;gap:15px;}.logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #ffe000;}.logo-name{font-size:24px;font-weight:bold;color:#ffe000;margin-right:auto;}.logo-name span{color:#28c8ff;}.search-button,.mobile-menu-button{width:45px;height:45px;border:2px solid #28c8ff;border-radius:10px;background:#111;color:#28c8ff;font-size:22px;}.search-button:hover,.mobile-menu-button:hover{background:#28c8ff;color:#000;}.mobile-menu-button{display:none;}.menu{display:flex;gap:5px;}.menu button{border:0;background:transparent;color:white;padding:10px;font-size:15px;font-weight:bold;}.menu button:hover{color:#ffe000;}.search-box{display:none;position:absolute;right:3%;top:72px;width:320px;max-width:94vw;padding:12px;background:#101010;border:2px solid #28c8ff;border-radius:12px;box-shadow:0 10px 30px #000;}.search-box input{width:100%;padding:12px;background:#050505;border:1px solid #444;border-radius:8px;color:white;outline:none;}.search-box button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;background:#ffe000;color:#000;font-weight:bold;}.hero{width:1100px;max-width:94%;min-height:330px;margin:35px auto;border:2px solid #28c8ff;border-radius:18px;background:radial-gradient(circle at 80% 20%,#ffe00025,transparent 30%),linear-gradient(120deg,#080808,#111820);display:flex;align-items:center;}.hero-content{padding:45px;}.badge{display:inline-block;padding:7px 18px;margin-bottom:15px;border:1px solid #ffe000;border-radius:30px;color:#ffe000;font-weight:bold;}.hero h1{font-size:55px;line-height:1.1;}.hero h1 span{color:#ffe000;}.hero p{margin-top:15px;color:#ccc;line-height:1.7;}.hero-buttons{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap;}.hero-buttons button{padding:12px 22px;border:0;border-radius:8px;font-weight:bold;}.yellow{background:#ffe000;color:#000;}.blue{background:#28c8ff;color:#001018;}.dark{background:#111;color:white;border:1px solid #444!important;}.container{width:1100px;max-width:94%;margin:40px auto;}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;}.title h2{font-size:30px;}.title span{color:#28c8ff;}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}.card{position:relative;border-radius:16px;text-align:center;padding:40px 15px;transition:.2s;background-size:cover;background-position:center;overflow:hidden;border:2px solid #ffe000;}.card::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.75);z-index:1;}.card>*{position:relative;z-index:2;}.card.roblox-card{background-image:url('Roblox_Logo_2025.png');}.card.pes-card{background-image:url('6378d4098d29f695939c3e370dee6dc9c859dd18b33919250982f7e8c5db519d_600.webp');}.card:hover{transform:translateY(-5px);border-color:#28c8ff;}.icon{width:75px;height:75px;margin:0 auto 15px;border:3px solid #ffe000;border-radius:50%;display:flex;justify-content:center;align-items:center;color:#ffe000;font-size:25px;font-weight:bold;background:#000;}.game-icon{overflow:hidden;padding:0;}.game-icon img{width:100%;height:100%;object-fit:cover;display:block;}.card h3{font-size:21px;color:#fff;text-shadow:0 2px 4px #000;}.card p{color:#ddd;margin:7px 0 15px;text-shadow:0 1px 3px #000;}.card a{display:inline-block;padding:9px 18px;border-radius:7px;background:#28c8ff;color:#001018;font-weight:bold;text-decoration:none;}.popup-bg{display:none;position:fixed;inset:0;background:#000c;z-index:3000;justify-content:center;align-items:center;padding:20px;}.popup{width:550px;max-width:95%;max-height:90vh;overflow:auto;background:#0b1016;border:2px solid #ffe000;border-radius:17px;padding:22px;}.popup-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;}.popup-title h2{color:#ffe000;}.close-button{flex-shrink:0;width:35px;height:35px;border:0;border-radius:50%;background:#222;color:white;font-size:20px;}.detail-content-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px;}.detail-image-box{width:100%;height:200px;background:#000;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;border:1px solid #333;display:flex;align-items:center;justify-content:center;}.detail-image-box img{width:100%;height:100%;object-fit:contain;}.detail-info-box{display:flex;flex-direction:column;gap:10px;}.info-row{background:#111820;border:1px solid #333;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;}.info-row span:first-child{color:#aaa;font-size:14px;}.info-row span:last-child{color:#28c8ff;font-weight:bold;font-size:16px;}.popup-price-tag{background:#111;border:1px solid #28c8ff;border-radius:10px;text-align:center;padding:12px;margin-bottom:15px;}.popup-price-tag .p-label{color:#aaa;font-size:13px;}.popup-price-tag .p-val{color:#28ff55;font-size:24px;font-weight:bold;margin-top:3px;}.popup-features{background:#111820;border:1px solid #333;border-radius:10px;padding:12px 15px;margin-bottom:15px;color:#ccc;font-size:14px;line-height:1.6;}.popup-features b{color:#28c8ff;display:block;margin-bottom:5px;}.contact-buy{width:100%;padding:12px;border:0;border-radius:8px;background:#28c8ff;color:#001018;font-weight:bold;font-size:16px;}.contact-buy:hover{background:#ffe000;}.zoom-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:5000;justify-content:center;align-items:center;padding:20px;}.zoom-modal img{max-width:90vw;max-height:85vh;border:2px solid #ffe000;border-radius:10px;box-shadow:0 0 25px rgba(255,224,0,0.3);object-fit:contain;}.zoom-close{position:absolute;top:20px;right:25px;color:#ffe000;font-size:40px;font-weight:bold;cursor:pointer;line-height:1;}.zoom-close:hover{color:#28c8ff;}.contact-item{display:flex;align-items:center;gap:15px;padding:15px;margin-bottom:10px;background:#111820;border:1px solid #333;border-radius:10px;color:white;text-decoration:none;}.contact-item:hover{border-color:#28c8ff;}.contact-icon{width:45px;height:45px;flex-shrink:0;border-radius:50%;background:#ffe000;color:#000;display:flex;justify-content:center;align-items:center;font-weight:bold;}.game-page{display:none;width:1100px;max-width:94%;margin:40px auto 70px;}.game-page.active{display:block;}.game-page-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;flex-wrap:wrap;}.game-page-header h2{font-size:32px;}.game-page-header h2 span{color:#28c8ff;}.back-button{border:1px solid #28c8ff;background:#111;color:#28c8ff;padding:10px 18px;border-radius:8px;font-weight:bold;}.back-button:hover{background:#28c8ff;color:#001018;}.id-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}.id-card{background:linear-gradient(180deg,#111,#070707);border:1px solid #333;border-radius:14px;padding:18px;transition:.2s;min-width:0;}.id-card:hover{transform:translateY(-4px);border-color:#ffe000;}.id-card .id-image{width:100%;height:190px;background:#000;border-radius:10px;overflow:hidden;margin-bottom:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;border:1px solid #222;}.id-card .id-image img{width:100%;height:100%;object-fit:contain;transition:transform 0.3s;}.id-card .id-image:hover img{transform:scale(1.05);}.id-card h3{font-size:20px;margin-bottom:6px;}.id-card p{color:#999;line-height:1.6;}.id-card .id-price{color:#ffe000;font-weight:bold;margin-top:8px;}.id-card button{width:100%;margin-top:12px;padding:10px;border:0;border-radius:7px;background:#28c8ff;color:#001018;font-weight:bold;}.id-card button:hover{background:#ffe000;}.map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}.map-card{background:linear-gradient(180deg,#111,#070707);border:2px solid #ffe000;border-radius:16px;padding:15px;transition:.2s;min-width:0;}.map-card:hover{transform:translateY(-5px);border-color:#28c8ff;}.map-card .map-image{height:170px;width:100%;overflow:hidden;border-radius:10px;margin-bottom:13px;background:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;}.map-card .map-image img{width:100%;height:100%;object-fit:contain;display:block;transition:transform 0.3s;}.map-card .map-image:hover img{transform:scale(1.05);}.map-card h3{color:#ffe000;font-size:20px;margin-bottom:7px;}.map-card p{color:#aaa;line-height:1.5;margin-bottom:13px;}.map-card button{width:100%;padding:11px;border:0;border-radius:8px;background:#28c8ff;color:#001018;font-weight:bold;}.map-card button:hover{background:#ffe000;}.map-products-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 18px;}.map-products-heading h3{font-size:25px;color:#ffe000;}.map-empty{color:#aaa;background:#111;border:1px dashed #555;border-radius:12px;padding:22px;text-align:center;grid-column:1/-1;}footer{margin-top:60px;padding:30px;border-top:1px solid #222;text-align:center;color:#777;}footer span{color:#ffe000;}.scroll-controls{position:fixed;right:18px;bottom:20px;z-index:900;display:flex;flex-direction:column;gap:8px;}.scroll-controls button{width:44px;height:44px;border:1px solid #28c8ff;border-radius:50%;background:#101010ee;color:#28c8ff;font-size:21px;box-shadow:0 3px 12px #0008;}.scroll-controls button:hover{background:#28c8ff;color:#000;}@media(max-width:900px){.menu{display:none;}.mobile-menu-button{display:block;}.menu.mobile-open{display:flex;position:absolute;top:78px;left:3%;right:3%;flex-direction:column;gap:0;padding:10px;background:#101010;border:1px solid #ffe000;border-radius:12px;box-shadow:0 10px 25px #000b;}.menu.mobile-open button{text-align:left;padding:14px;border-radius:7px;}.products,.map-grid,.id-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.hero h1{font-size:42px;}}@media(max-width:600px){.navbar{gap:9px;}.logo{width:45px;height:45px;}.logo-name{font-size:18px;}.hero{min-height:0;}.hero-content{padding:25px;}.hero h1{font-size:34px;}.title h2{font-size:24px;}.cards,.products,.map-grid,.id-grid{grid-template-columns:1fr;}.search-box{right:3%;width:94%;}.scroll-controls{right:12px;bottom:12px;}.popup{padding:16px;}.detail-content-grid{grid-template-columns:1fr;}}</style></head><body><header><div class="navbar"><img src="Screenshot 2026-10-22 180144.png" class="logo" alt="Xeon Finnix" onclick="zoomImage(this.src)"><div class="logo-name">
+Xeon<span>Finnix</span></div><button class="search-button" type="button" onclick="toggleSearch()" aria-label="ค้นหาสินค้า">🔍</button><button class="mobile-menu-button" id="mobileMenuButton" type="button" onclick="toggleMobileMenu()" aria-label="เปิดเมนู" aria-expanded="false">☰</button><nav class="menu"><button type="button" onclick="goProducts()">🛒 สินค้า</button><button type="button" onclick="openPopup('guidePopup')">📖 วิธีซื้อสินค้า</button><button type="button" onclick="openPopup('contactPopup')">📞 ช่องทางการติดต่อ</button></nav><div class="search-box" id="searchBox"><input id="searchInput" type="text" placeholder="ค้นหาสินค้า..." aria-label="ค้นหาสินค้า"><button type="button" onclick="searchProduct()">ค้นหา</button></div></div></header><section class="hero"><div class="hero-content"><div class="badge">🔥 XEON FINNIX</div><h1>ร้านค้า Roblox และ PES <span>ครบจบในที่เดียว</span></h1><p>ร้านค้าออนไลน์สำหรับสินค้าเกม ซื้อสินค้าได้ง่าย ติดต่อร้านได้โดยตรง รวดเร็วและสะดวก</p><div class="hero-buttons"><button class="blue" onclick="openPopup('guidePopup')">📖 วิธีซื้อสินค้า</button><button class="dark" onclick="openPopup('contactPopup')">📞 ติดต่อร้าน</button></div></div></section><section class="container"><div class="title"><h2>หมวดหมู่สินค้า</h2><span>SHOP</span></div><div class="cards"><div class="card roblox-card"><div class="icon game-icon"><img src="Roblox_Logo_2025.png" alt="Roblox" onclick="zoomImage(this.src)"></div><h3>ROBLOX</h3><p>สินค้า Roblox</p><a href="javascript:void(0)" onclick="showGamePage('robloxPage')">ดูสินค้า</a></div><div class="card pes-card"><div class="icon game-icon"><img src="6378d4098d29f695939c3e370dee6dc9c859dd18b33919250982f7e8c5db519d_600.webp" alt="PES" onclick="zoomImage(this.src)"></div><h3>PES</h3><p>สินค้าและบริการเกม PES</p><a href="javascript:void(0)" onclick="showGamePage('pesPage')">ดูสินค้า</a></div></div></section><section class="container" id="products" style="display: none;"><div class="products" id="productGrid"></div></section><div class="popup-bg" id="detailPopup" role="dialog" aria-modal="true" aria-label="รายละเอียดสินค้า"><div class="popup"><div class="popup-title"><h2 id="detailTitle">รายละเอียดสินค้า</h2><button class="close-button" onclick="closePopup('detailPopup')" aria-label="ปิด">×</button></div><div class="detail-image" onclick="zoomImage(document.getElementById('detailImage').src)" style="width:100%; height:250px; background:#000; border-radius:10px; overflow:hidden; margin-bottom:15px; cursor:pointer; position:relative; display:flex; align-items:center; justify-content:center; border:1px solid #333;"><img id="detailImage" src="" alt="รูปสินค้า" style="width:100%; height:100%; object-fit:contain;"></div><div class="detail-description" id="detailDescription" style="color:#ccc; line-height:1.8; white-space:pre-line;"></div><button class="contact-buy" style="margin-top:15px;" onclick="closePopup('detailPopup');openPopup('contactPopup')">
+📞 ติดต่อเพื่อสั่งซื้อ
+</button></div></div><div class="popup-bg" id="pesDetailPopup" role="dialog" aria-modal="true" aria-label="รายละเอียดไอดี PES"><div class="popup"><div class="popup-title"><h2>🎮 รายละเอียดไอดี</h2><button class="close-button" onclick="closePopup('pesDetailPopup')" aria-label="ปิด">×</button></div><div class="detail-content-grid"><div class="detail-image-box" onclick="zoomImage(document.getElementById('pesDetailImg').src)"><img id="pesDetailImg" src="" alt="รูปไอดี PES"></div><div class="detail-info-box"><div class="info-row"><span>รหัสไอดี :</span><span id="pesCode">PES 1</span></div><div class="info-row"><span>ทอง :</span><span id="pesGold">0</span></div><div style="background:#111820; border:1px solid #333; border-radius:8px; padding:10px 12px; margin-top:auto;"><span style="color:#aaa; font-size:13px;">สถานะ:</span><span style="color:#28ff55; font-weight:bold; display:block; margin-top:2px;">พร้อมจำหน่าย</span></div></div></div><div class="popup-price-tag"><div class="p-label">ราคาเพียง</div><div class="p-val" id="pesPrice">สอบถามราคา</div></div><div class="popup-features"><b>🎮 รายละเอียดเกมเปส :</b><div id="pesFeaturesText">- ไอดีสะอาด<br>- ไทยแท้<br>- ระบบ AD<br>- ล็อก 10</div></div><button class="contact-buy" onclick="closePopup('pesDetailPopup');openPopup('contactPopup')">
+🛒 สั่งซื้อไอดีนี้
+</button></div></div><div class="zoom-modal" id="zoomModal" onclick="closeZoom()"><span class="zoom-close" onclick="closeZoom()">&times;</span><img id="zoomImage" src="" alt="ขยายรูปภาพ"></div><div class="popup-bg" id="contactPopup" role="dialog" aria-modal="true" aria-label="ช่องทางการติดต่อ"><div class="popup"><div class="popup-title"><h2>📞 ช่องทางการติดต่อ</h2><button class="close-button" onclick="closePopup('contactPopup')" aria-label="ปิด">×</button></div><a class="contact-item" href="https://www.facebook.com/profile.php?id=61594260961934&locale=th_TH" target="_blank" rel="noopener noreferrer"><div class="contact-icon" style="background: #1877f2; color: #fff;">FB</div><div><b>Facebook</b><br><small>ติดต่อผ่าน Facebook ของเรา</small></div></a><a class="contact-item" href="https://www.instagram.com/xeon_finnix/" target="_blank" rel="noopener noreferrer"><div class="contact-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff;">IG</div><div><b>Instagram</b><br><small>ติดต่อผ่าน Instagram</small></div></a></div></div><div class="popup-bg" id="guidePopup" role="dialog" aria-modal="true" aria-label="วิธีซื้อสินค้า"><div class="popup"><div class="popup-title"><h2>📖 วิธีซื้อสินค้า</h2><button class="close-button" onclick="closePopup('guidePopup')" aria-label="ปิด">×</button></div><ol style="padding-left:25px;line-height:2;color:#ddd"><li>เลือกสินค้าที่ต้องการ</li><li>กด “ดูรายละเอียด”</li><li>ตรวจสอบข้อมูล รหัส, ทอง และราคา</li><li>กด “สั่งซื้อไอดีนี้” เพื่อติดต่อร้านค้า</li><li>แจ้งรหัสไอดีที่ต้องการกับทางร้าน</li></ol></div></div><section class="game-page" id="robloxPage"><div class="game-page-header"><h2>ROBLOX <span>หมวดหมู่แมพ</span></h2><button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button></div><div class="map-grid" id="robloxMapGrid"><div class="map-card"><div class="map-image" onclick="zoomImage(this.querySelector('img').src)"><img src="images/maps/egg-map.jpg" alt="แมพเอาไข่"></div><h3>แมพเอาไข่</h3><p>สินค้าและไอเทมจากแมพนี้</p><button onclick="showMapProducts('egg')">ดูสินค้าในแมพ</button></div><div class="map-card"><div class="map-image" onclick="zoomImage(this.querySelector('img').src)"><img src="images/maps/grow-a-garden.jpg" alt="Grow a Garden"></div><h3>Grow a Garden</h3><p>สินค้าและไอเทมจากแมพนี้</p><button onclick="showMapProducts('garden')">ดูสินค้าในแมพ</button></div></div><div id="mapProducts" style="display:none"><div class="map-products-heading"><h3 id="mapProductTitle">สินค้าในแมพ</h3><button class="back-button" onclick="backToMaps()">← กลับไปเลือกแมพ</button></div><div class="id-grid" id="mapProductGrid"></div></div></section><section class="game-page" id="pesPage"><div class="game-page-header"><h2>PES <span>ไอดี</span></h2><button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button></div><div class="id-grid" id="pesIdGrid"></div></section><footer>
+© 2026 <span>Xeon Finnix</span> — All Rights Reserved
+</footer><div class="scroll-controls" aria-label="ปุ่มเลื่อนหน้าเว็บ"><button type="button" onclick="scrollToTop()" aria-label="เลื่อนขึ้นด้านบน" title="เลื่อนขึ้น">↑</button><button type="button" onclick="scrollToBottom()" aria-label="เลื่อนลงด้านล่าง" title="เลื่อนลง">↓</button></div><script>
 /* ====================================
    รูป fallback เมื่อไม่มีสินค้า/หาไฟล์ไม่พบ
    ==================================== */
 const DEFAULT_NO_PRODUCT_IMG = "Screenshot 2026-10-22 094639.png";
-
 /* ==========================================================
    รวมรูปภาพ PES ID #1 ถึง #10
    ========================================================== */
@@ -1033,7 +24,6 @@ const customPesImages = {
     8: "PES 79.png",
     
 };
-
 /* ==========================================================
    ฐานข้อมูลตั้งค่าไอดี PES 1-10 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
    ========================================================== */
@@ -1048,7 +38,6 @@ const pesDatabase = {
     8: { code: "PES 79", gold: "4,290", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     
 };
-
 // สร้างการ์ด PES #1 - #8 และจัดเรียงอัตโนมัติ
 function generatePesCards() {
     const container = document.getElementById("pesIdGrid");
@@ -1066,7 +55,6 @@ function generatePesCards() {
         const gold = data.gold || "สอบถาม";
         const price = data.price || "สอบถามราคา";
         const features = data.features || "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10";
-
         items.push({
             id: i,
             code: code,
@@ -1077,7 +65,6 @@ function generatePesCards() {
             features: features
         });
     }
-
     items.sort(function(a, b) {
         return (b.hasImage ? 1 : 0) - (a.hasImage ? 1 : 0);
     });
@@ -1100,13 +87,11 @@ function generatePesCards() {
     });
     container.innerHTML = htmlContent;
 }
-
 // เรียกใช้งานเมื่อโหลดหน้าเว็บ
 document.addEventListener("DOMContentLoaded", function() {
     generatePesCards();
     setupImageFallback();
 });
-
 /* ตรวจสอบรูปที่โหลดไม่ติดหรือไม่มีไฟล์ ให้เปลี่ยนเป็นรูปไม่มีสินค้า */
 function setupImageFallback() {
     document.querySelectorAll("img").forEach(function(img) {
@@ -1121,24 +106,20 @@ function setupImageFallback() {
         });
     });
 }
-
 /* เปิดป๊อปอัพรายละเอียดไอดี PES */
 function openPesDetail(code, img, gold, price, features) {
     document.getElementById("pesCode").textContent = code;
     document.getElementById("pesGold").textContent = gold;
     document.getElementById("pesPrice").textContent = price;
     document.getElementById("pesFeaturesText").innerHTML = features.replace(/\\n/g, '<br>');
-
     const detailImg = document.getElementById("pesDetailImg");
     detailImg.src = img;
     detailImg.onerror = function() {
         this.onerror = null;
         this.src = DEFAULT_NO_PRODUCT_IMG;
     };
-
     openPopup("pesDetailPopup");
 }
-
 /* เปิดป๊อปอัพสินค้าทั่วไป */
 function openProductDetail(title, img, price, time, desc) {
     document.getElementById("detailTitle").textContent = title;
@@ -1150,10 +131,8 @@ function openProductDetail(title, img, price, time, desc) {
         this.onerror = null;
         this.src = DEFAULT_NO_PRODUCT_IMG;
     };
-
     openPopup("detailPopup");
 }
-
 /* ระบบซูมรูปภาพ */
 function zoomImage(src) {
     if (!src) return;
@@ -1166,11 +145,9 @@ function zoomImage(src) {
     };
     modal.style.display = "flex";
 }
-
 function closeZoom() {
     document.getElementById("zoomModal").style.display = "none";
 }
-
 /* ระบบค้นหา */
 function toggleSearch() {
     const box = document.getElementById("searchBox");
@@ -1179,32 +156,26 @@ function toggleSearch() {
     box.style.display = isOpen ? "none" : "block";
     if (!isOpen) input.focus();
 }
-
 function searchProduct() {
     const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
     const products = document.querySelectorAll(".product");
     let visibleCount = 0;
-
     products.forEach(function(product) {
         const name = (product.dataset.name || product.innerText || "").toLowerCase();
         const matches = !keyword || name.includes(keyword);
         product.style.display = matches ? "" : "none";
         if (matches) visibleCount++;
     });
-
     showHome();
     document.getElementById("products").scrollIntoView({behavior:"smooth"});
     closeMobileMenu();
-
     if (keyword && visibleCount === 0) {
         alert("ไม่พบสินค้าที่ค้นหา ลองใช้คำค้นอื่นได้เลยครับ");
     }
 }
-
 document.getElementById("searchInput").addEventListener("keydown", function(event) {
     if (event.key === "Enter") searchProduct();
 });
-
 /* เมนูมือถือ */
 function toggleMobileMenu() {
     const menu = document.querySelector(".menu");
@@ -1213,7 +184,6 @@ function toggleMobileMenu() {
     button.setAttribute("aria-expanded", String(isOpen));
     button.textContent = isOpen ? "×" : "☰";
 }
-
 function closeMobileMenu() {
     const menu = document.querySelector(".menu");
     const button = document.getElementById("mobileMenuButton");
@@ -1223,44 +193,37 @@ function closeMobileMenu() {
         button.textContent = "☰";
     }
 }
-
 /* ปุ่มเลื่อนหน้า */
 function scrollToTop() {
     window.scrollTo({top:0, behavior:"smooth"});
 }
-
 function scrollToBottom() {
     window.scrollTo({
         top: document.documentElement.scrollHeight,
         behavior: "smooth"
     });
 }
-
 /* ป๊อปอัพควบคุมทั่วไป */
 function openPopup(id) {
     const popup = document.getElementById(id);
     if (popup) popup.style.display = "flex";
     closeMobileMenu();
 }
-
 function closePopup(id) {
     const popup = document.getElementById(id);
     if (popup) popup.style.display = "none";
 }
-
 document.querySelectorAll(".popup-bg").forEach(function(overlay) {
     overlay.addEventListener("click", function(event) {
         if (event.target === overlay) overlay.style.display = "none";
     });
 });
-
 /* เปลี่ยนหน้าหลัก / เกมเพจ */
 function goProducts() {
     showHome();
     document.getElementById("products").scrollIntoView({behavior:"smooth"});
     closeMobileMenu();
 }
-
 function showGamePage(pageId) {
     document.querySelector(".hero").style.display = "none";
     document.querySelectorAll(".container").forEach(function(element) {
@@ -1276,7 +239,6 @@ function showGamePage(pageId) {
     }
     closeMobileMenu();
 }
-
 function showHome() {
     document.querySelector(".hero").style.display = "";
     document.querySelectorAll(".container").forEach(function(element) {
@@ -1287,7 +249,6 @@ function showHome() {
     });
     window.scrollTo({top:0, behavior:"smooth"});
 }
-
 /* ปุ่ม ESC ปิดหน้าต่างทั้งหมด */
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
@@ -1299,7 +260,6 @@ document.addEventListener("keydown", function(event) {
         closeMobileMenu();
     }
 });
-
 /* ข้อมูลแมพ Roblox */
 const robloxMaps = {
     egg: {
@@ -1315,17 +275,14 @@ const robloxMaps = {
         ]
     }
 };
-
 function showMapProducts(mapKey) {
     const map = robloxMaps[mapKey];
     if (!map) return;
     document.getElementById("robloxMapGrid").style.display = "none";
     document.getElementById("mapProducts").style.display = "block";
     document.getElementById("mapProductTitle").textContent = map.name;
-
     const grid = document.getElementById("mapProductGrid");
     grid.innerHTML = "";
-
     map.products.forEach(function(product) {
         const card = document.createElement("div");
         card.className = "id-card";
@@ -1340,340 +297,103 @@ function showMapProducts(mapKey) {
         `;
         grid.appendChild(card);
     });
-
     document.getElementById("mapProducts").scrollIntoView({behavior: "smooth", block: "start"});
 }
-
 function backToMaps() {
     document.getElementById("mapProducts").style.display = "none";
     document.getElementById("robloxMapGrid").style.display = "grid";
     document.getElementById("robloxPage").scrollIntoView({behavior: "smooth", block: "start"});
 }
+</script></body></html><style>.gacha-section{width:1100px;max-width:94%;margin:35px auto 50px;}.gacha-box{width:100%;padding:30px;border:3px solid #ffe000;border-radius:20px;background:radial-gradient(circle at 80% 20%,#28c8ff30,transparent 40%),linear-gradient(120deg,#111820,#050505);box-shadow:0 0 25px #ffe00022;}.gacha-label{display:inline-block;padding:8px 18px;background:#ffe000;color:#000;border-radius:30px;font-weight:bold;margin-bottom:15px;}.gacha-box h2{color:#ffe000;font-size:35px;margin-bottom:12px;}.gacha-description{color:#ccc;line-height:1.8;margin-bottom:18px;}.gacha-details{background:#111820;border:1px solid #444;border-radius:12px;padding:16px;color:#ddd;line-height:2;margin-bottom:20px;}.gacha-details b{color:#28c8ff;}.gacha-rewards-title{color:#28c8ff;font-size:23px;margin:20px 0 15px;}.gacha-rewards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:25px;}.gacha-reward{background:#101010;border:1px solid #444;border-radius:12px;padding:10px;text-align:center;min-width:0;transition:.2s;}.gacha-reward:hover{border-color:#28c8ff;transform:translateY(-4px);}.gacha-reward img{width:100%;height:170px;object-fit:contain;background:#050505;border-radius:8px;display:block;cursor:pointer;}.gacha-reward h4{color:#ffe000;margin-top:10px;font-size:17px;}.gacha-reward p{color:#28c8ff;font-size:14px;margin-top:5px;}.gacha-buttons{display:flex;justify-content:flex-start;gap:12px;flex-wrap:wrap;}.gacha-buttons button{padding:13px 25px;border:0;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s;}.gacha-buy{background:#ffe000;color:#000;}.gacha-guide{background:#28c8ff;color:#001018;}.gacha-buttons button:hover{transform:translateY(-3px);filter:brightness(1.15);}@media(max-width:650px){.gacha-box{padding:18px;}.gacha-box h2{font-size:27px;}.gacha-rewards{grid-template-columns:repeat(2,minmax(0,1fr));}.gacha-reward img{height:125px;}.gacha-buttons button{flex:1;padding:12px 8px;}}</style><section class="container gacha-section" id="gacha"><div class="gacha-box"><div class="gacha-label">
+🎰 SPECIAL GACHA
+</div><h2>🎁 ตู้สุ่ม XEON FINNIX</h2><p class="gacha-description">
+ยินดีต้อนรับสู่ตู้สุ่มของร้าน Xeon Finnix
+เลือกรับรางวัลสุดพิเศษจากตู้สุ่มของเรา
+</p><div class="gacha-details"><b>📦 รายละเอียดตู้สุ่ม</b><br>
+🎮 ประเภท : ตู้สุ่มพิเศษ<br>
+💰 ราคาสุ่ม : กำหนดราคาเอง<br>
+🎁 ของรางวัล : ดูรูปด้านล่าง<br>
+⭐ สถานะ : เปิดให้สั่งซื้อ<br>
+📌 หมายเหตุ : ติดต่อร้านก่อนสั่งซื้อ
+</div><h3 class="gacha-rewards-title">
+🎁 ของรางวัลภายในตู้
+</h3><div class="gacha-rewards"><div class="gacha-reward"><img
+src="images/gacha/reward1.png"
+alt="รางวัลที่ 1"
+onclick="zoomImage(this.src)"
+><h4>รางวัลที่ 1</h4><p>รางวัลพิเศษ</p></div><div class="gacha-reward"><img
+src="images/gacha/reward2.png"
+alt="รางวัลที่ 2"
+onclick="zoomImage(this.src)"
+><h4>รางวัลที่ 2</h4><p>รางวัลพิเศษ</p></div><div class="gacha-reward"><img
+src="images/gacha/reward3.png"
+alt="รางวัลที่ 3"
+onclick="zoomImage(this.src)"
+><h4>รางวัลที่ 3</h4><p>รางวัลพิเศษ</p></div></div><div class="gacha-buttons"><button
+class="gacha-buy"
+onclick="openPopup('contactPopup')"
+>
+🛒 สั่งซื้อ
+</button><button
+class="gacha-guide"
+onclick="openPopup('gachaGuidePopup')"
+>
+📖 วิธีสั่งซื้อ
+</button></div></div></section><div class="popup-bg"
+id="gachaGuidePopup"
+role="dialog"
+aria-modal="true"><div class="popup"><div class="popup-title"><h2>📖 วิธีสั่งซื้อตู้สุ่ม</h2><button
+class="close-button"
+onclick="closePopup('gachaGuidePopup')"
+>
+×
+</button></div><ol style="padding-left:25px;line-height:2;color:#ddd"><li>อ่านรายละเอียดตู้สุ่ม</li><li>ตรวจสอบราคาสุ่มและของรางวัล</li><li>กดปุ่มสั่งซื้อ</li><li>เลือก Facebook หรือ Instagram</li><li>แจ้งร้านว่าต้องการซื้อตู้สุ่ม</li><li>รอร้านยืนยันรายละเอียดการสั่งซื้อ</li></ol></div></div><style id="xeon-christmas-visual-theme">:root{--xmas-red:#c93442;--xmas-green:#198754;--xmas-gold:#f4d477;--xmas-ice:#c9e9f5;}body{background:radial-gradient(ellipse at 12% 8%,rgba(25,135,84,.13),transparent 32%),radial-gradient(ellipse at 88% 18%,rgba(201,52,66,.11),transparent 30%),#050807;}header{background:rgba(7,15,12,.97);border-bottom:2px solid var(--xmas-red);box-shadow:0 2px 0 rgba(25,135,84,.55),0 8px 25px rgba(0,0,0,.22);}.logo{border-color:var(--xmas-gold);box-shadow:0 0 12px rgba(244,212,119,.18);}.logo-name{color:var(--xmas-gold);}.logo-name span{color:#80d6a8;}.search-button,.mobile-menu-button{border-color:var(--xmas-green);color:#a6e6c1;}.search-button:hover,.mobile-menu-button:hover{background:var(--xmas-green);color:#fff;}.menu button:hover{color:var(--xmas-gold);}.search-box{background:#0b1711;border-color:var(--xmas-green);}.search-box input{border-color:#315b46;}.search-box button{background:var(--xmas-red);color:#fff;}.hero{border:1px solid rgba(244,212,119,.75);background:radial-gradient(circle at 84% 18%,rgba(201,52,66,.2),transparent 32%),radial-gradient(circle at 18% 88%,rgba(25,135,84,.22),transparent 35%),linear-gradient(125deg,#08140e,#101a16 55%,#180d11);box-shadow:0 14px 40px rgba(0,0,0,.24),inset 0 0 35px rgba(25,135,84,.06);}.badge{color:#ffe9a6;border-color:var(--xmas-red);background:rgba(201,52,66,.12);}.hero h1 span,.title span,.game-page-header h2 span{color:#83d6a8;}.yellow,.search-box button{background:var(--xmas-red);color:#fff;}.blue,.card a,.id-card button,.map-card button,.contact-buy,.back-button:hover{background:var(--xmas-green);color:#fff;}.dark{border-color:rgba(244,212,119,.55)!important;}.card,.map-card{border-color:rgba(25,135,84,.8);background-color:#0b1510;}.card:hover,.map-card:hover,.id-card:hover{border-color:var(--xmas-gold);box-shadow:0 8px 25px rgba(25,135,84,.13);}.card::before{background:rgba(0,0,0,.72);}.icon{border-color:var(--xmas-gold);color:var(--xmas-gold);}.card a:hover,.id-card button:hover,.map-card button:hover,.contact-buy:hover{background:var(--xmas-red);color:#fff;}.popup{background:linear-gradient(145deg,#0c1711,#0b1016 70%);border-color:var(--xmas-gold);box-shadow:0 20px 65px rgba(0,0,0,.55);}.popup-title h2{color:var(--xmas-gold);}.close-button{background:#32151a;color:#fff;}.close-button:hover{background:var(--xmas-red);}.info-row,.popup-features,.contact-item{background:#101c15;border-color:#294b38;}.info-row span:last-child,.popup-features b{color:#91dcb0;}.popup-price-tag{border-color:var(--xmas-green);}.popup-price-tag .p-val{color:#a5e8bd;}.id-card{background:linear-gradient(160deg,#101b14,#080d0a);border-color:#294b38;}.id-card h3,.map-card h3{color:var(--xmas-gold);}.id-card .id-price{color:#a5e8bd;}.map-card{background:linear-gradient(160deg,#101b14,#080d0a);}.zoom-modal img{border-color:var(--xmas-gold);box-shadow:0 0 25px rgba(25,135,84,.25);}.zoom-close{color:var(--xmas-gold);}.contact-item:hover{border-color:var(--xmas-gold);}.contact-icon{background:var(--xmas-green);color:#fff;}.back-button{border-color:var(--xmas-green);color:#a5e8bd;}.scroll-controls button{border-color:var(--xmas-green);color:#a5e8bd;}.scroll-controls button:hover{background:var(--xmas-green);color:#fff;}footer{background:#070d09;border-top-color:rgba(201,52,66,.65);}footer span{color:var(--xmas-gold);}.gacha-box{border-color:var(--xmas-gold);background:radial-gradient(circle at 85% 12%,rgba(201,52,66,.18),transparent 36%),radial-gradient(circle at 10% 90%,rgba(25,135,84,.18),transparent 38%),linear-gradient(125deg,#101b14,#080d0a);box-shadow:0 0 24px rgba(25,135,84,.12);}.gacha-label{background:var(--xmas-red);color:#fff;}.gacha-box h2,.gacha-reward h4{color:var(--xmas-gold);}.gacha-details,.gacha-reward{background:#101c15;border-color:#294b38;}.gacha-details b,.gacha-reward p{color:#91dcb0;}.gacha-reward:hover{border-color:var(--xmas-gold);}.gacha-buy{background:var(--xmas-red);color:#fff;}.gacha-guide{background:var(--xmas-green);color:#fff;}.menu.mobile-open{background:#0b1711;border-color:var(--xmas-green);}#xeonChristmasSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1500;}@media(prefers-reduced-motion:reduce){#xeonChristmasSnow{display:none;}.card,.id-card,.map-card,.gacha-reward{transition:none;}}</style><canvas id="xeonChristmasSnow" aria-hidden="true"></canvas><script id="xeon-christmas-snow-script">
+(function () {
+    const canvas = document.getElementById('xeonChristmasSnow');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    const flakeCount = 42; // หิมะตกเบา ๆ ไม่หนาแน่นเกินไป
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * ratio);
+        canvas.height = Math.floor(height * ratio);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        flakes = Array.from({ length: flakeCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2 + .7,
+            speed: Math.random() * .55 + .3,
+            drift: Math.random() * .35 - .175,
+            alpha: Math.random() * .4 + .3
+        }));
+    }
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(235,246,255,' + f.alpha + ')';
+            ctx.fill();
+            f.y += f.speed;
+            f.x += f.drift;
+            if (f.y > height + 4) {
+                f.y = -4;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width + 4) f.x = -4;
+            if (f.x < -4) f.x = width + 4;
+        }
+        requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    animate();
+})();
 </script>
-
-</body>
-</html>
-
-<!-- ==========================================
-     XEON FINNIX : ตู้สุ่ม พร้อมรูปภาพรางวัล
-     ========================================== -->
-
-<style>
-.gacha-section {
-    width: 1100px;
-    max-width: 94%;
-    margin: 35px auto 50px;
-}
-
-.gacha-box {
-    width: 100%;
-    padding: 30px;
-    border: 3px solid #ffe000;
-    border-radius: 20px;
-    background:
-        radial-gradient(circle at 80% 20%, #28c8ff30, transparent 40%),
-        linear-gradient(120deg, #111820, #050505);
-    box-shadow: 0 0 25px #ffe00022;
-}
-
-.gacha-label {
-    display: inline-block;
-    padding: 8px 18px;
-    background: #ffe000;
-    color: #000;
-    border-radius: 30px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.gacha-box h2 {
-    color: #ffe000;
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.gacha-description {
-    color: #ccc;
-    line-height: 1.8;
-    margin-bottom: 18px;
-}
-
-.gacha-details {
-    background: #111820;
-    border: 1px solid #444;
-    border-radius: 12px;
-    padding: 16px;
-    color: #ddd;
-    line-height: 2;
-    margin-bottom: 20px;
-}
-
-.gacha-details b {
-    color: #28c8ff;
-}
-
-.gacha-rewards-title {
-    color: #28c8ff;
-    font-size: 23px;
-    margin: 20px 0 15px;
-}
-
-.gacha-rewards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.gacha-reward {
-    background: #101010;
-    border: 1px solid #444;
-    border-radius: 12px;
-    padding: 10px;
-    text-align: center;
-    min-width: 0;
-    transition: .2s;
-}
-
-.gacha-reward:hover {
-    border-color: #28c8ff;
-    transform: translateY(-4px);
-}
-
-.gacha-reward img {
-    width: 100%;
-    height: 170px;
-    object-fit: contain;
-    background: #050505;
-    border-radius: 8px;
-    display: block;
-    cursor: pointer;
-}
-
-.gacha-reward h4 {
-    color: #ffe000;
-    margin-top: 10px;
-    font-size: 17px;
-}
-
-.gacha-reward p {
-    color: #28c8ff;
-    font-size: 14px;
-    margin-top: 5px;
-}
-
-.gacha-buttons {
-    display: flex;
-    justify-content: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.gacha-buttons button {
-    padding: 13px 25px;
-    border: 0;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.gacha-buy {
-    background: #ffe000;
-    color: #000;
-}
-
-.gacha-guide {
-    background: #28c8ff;
-    color: #001018;
-}
-
-.gacha-buttons button:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.15);
-}
-
-@media(max-width:650px) {
-    .gacha-box {
-        padding: 18px;
-    }
-
-    .gacha-box h2 {
-        font-size: 27px;
-    }
-
-    .gacha-rewards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .gacha-reward img {
-        height: 125px;
-    }
-
-    .gacha-buttons button {
-        flex: 1;
-        padding: 12px 8px;
-    }
-}
-</style>
-
-
-<!-- กล่องตู้สุ่ม -->
-<section class="container gacha-section" id="gacha">
-
-    <div class="gacha-box">
-
-        <div class="gacha-label">
-            🎰 SPECIAL GACHA
-        </div>
-
-        <h2>🎁 ตู้สุ่ม XEON FINNIX</h2>
-
-        <p class="gacha-description">
-            ยินดีต้อนรับสู่ตู้สุ่มของร้าน Xeon Finnix
-            เลือกรับรางวัลสุดพิเศษจากตู้สุ่มของเรา
-        </p>
-
-        <!-- รายละเอียดตู้สุ่ม -->
-        <div class="gacha-details">
-
-            <b>📦 รายละเอียดตู้สุ่ม</b><br>
-
-            🎮 ประเภท : ตู้สุ่มพิเศษ<br>
-
-            💰 ราคาสุ่ม : กำหนดราคาเอง<br>
-
-            🎁 ของรางวัล : ดูรูปด้านล่าง<br>
-
-            ⭐ สถานะ : เปิดให้สั่งซื้อ<br>
-
-            📌 หมายเหตุ : ติดต่อร้านก่อนสั่งซื้อ
-
-        </div>
-
-
-        <!-- รูปรางวัล -->
-        <h3 class="gacha-rewards-title">
-            🎁 ของรางวัลภายในตู้
-        </h3>
-
-        <div class="gacha-rewards">
-
-            <!-- รางวัลที่ 1 -->
-            <div class="gacha-reward">
-
-                <img
-                    src="images/gacha/reward1.png"
-                    alt="รางวัลที่ 1"
-                    onclick="zoomImage(this.src)"
-                >
-
-                <h4>รางวัลที่ 1</h4>
-
-                <p>รางวัลพิเศษ</p>
-
-            </div>
-
-
-            <!-- รางวัลที่ 2 -->
-            <div class="gacha-reward">
-
-                <img
-                    src="images/gacha/reward2.png"
-                    alt="รางวัลที่ 2"
-                    onclick="zoomImage(this.src)"
-                >
-
-                <h4>รางวัลที่ 2</h4>
-
-                <p>รางวัลพิเศษ</p>
-
-            </div>
-
-
-            <!-- รางวัลที่ 3 -->
-            <div class="gacha-reward">
-
-                <img
-                    src="images/gacha/reward3.png"
-                    alt="รางวัลที่ 3"
-                    onclick="zoomImage(this.src)"
-                >
-
-                <h4>รางวัลที่ 3</h4>
-
-                <p>รางวัลพิเศษ</p>
-
-            </div>
-
-        </div>
-
-
-        <!-- ปุ่มสั่งซื้อและวิธีสั่งซื้อ -->
-        <div class="gacha-buttons">
-
-            <button
-                class="gacha-buy"
-                onclick="openPopup('contactPopup')"
-            >
-                🛒 สั่งซื้อ
-            </button>
-
-            <button
-                class="gacha-guide"
-                onclick="openPopup('gachaGuidePopup')"
-            >
-                📖 วิธีสั่งซื้อ
-            </button>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- หน้าต่างวิธีสั่งซื้อตู้สุ่ม -->
-<div class="popup-bg"
-     id="gachaGuidePopup"
-     role="dialog"
-     aria-modal="true">
-
-    <div class="popup">
-
-        <div class="popup-title">
-
-            <h2>📖 วิธีสั่งซื้อตู้สุ่ม</h2>
-
-            <button
-                class="close-button"
-                onclick="closePopup('gachaGuidePopup')"
-            >
-                ×
-            </button>
-
-        </div>
-
-        <ol style="padding-left:25px;line-height:2;color:#ddd">
-
-            <li>อ่านรายละเอียดตู้สุ่ม</li>
-
-            <li>ตรวจสอบราคาสุ่มและของรางวัล</li>
-
-            <li>กดปุ่มสั่งซื้อ</li>
-
-            <li>เลือก Facebook หรือ Instagram</li>
-
-            <li>แจ้งร้านว่าต้องการซื้อตู้สุ่ม</li>
-
-            <li>รอร้านยืนยันรายละเอียดการสั่งซื้อ</li>
-
-        </ol>
-
-    </div>
-
-</div>
-<!-- ==========================================
-     จบโค้ดตู้สุ่ม XEON FINNIX
-     ========================================== -->
