@@ -11,40 +11,51 @@ Xeon<span>Finnix</span></div><button class="search-button" type="button" onclick
    ==================================== */
 const DEFAULT_NO_PRODUCT_IMG = "Screenshot 2026-10-22 094639.png";
 /* ==========================================================
-   รวมรูปภาพ PES ID #1 ถึง #10
+   รวมรูปภาพ PES ID #1 ถึง #13
    ========================================================== */
 const customPesImages = {
     1: "PES 21.png",
     2: "PES 37.png",
-    3: "PES 48 SSV2.png",
-    4: "PES 65.png",
-    5: "PES 66.png",
-    6: "PES 68.png",
-    7: "PES 72.png",
-    8: "PES 79.png",
+    3: "PES 79.png",
+    4: "PES 104 V2 .png",
+    5: "PES 105 V2 .png",
+    6: "PES 107 V2 .png",
+    7: "PES 108 V2 .png",
+    8: "PES 109 V2 .png",
+    9: "PES 110 V2 .png",
+    10: "PES 111 V2 .png",
+    11: "PES 112 V2 .png",
+    12: "PES 113 V2 .png",
+    13: "PES 114 V2 .png",
+   
     
 };
 /* ==========================================================
-   ฐานข้อมูลตั้งค่าไอดี PES 1-10 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
+   ฐานข้อมูลตั้งค่าไอดี PES 1-13 (เบอร์อื่นๆ จะใช้อัตโนมัติ)
    ========================================================== */
 const pesDatabase = {
     1: { code: "PES 21", gold: "4,660", price: "245 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     2: { code: "PES 37", gold: "4,485", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    3: { code: "PES 48 SSV2", gold: "3,520", price: "219 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    4: { code: "PES 65", gold: "4,370", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    5: { code: "PES 66", gold: "4,455", price: "235 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    6: { code: "PES 68", gold: "4,365", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    7: { code: "PES 72", gold: "4,445", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-    8: { code: "PES 79", gold: "4,290", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+    3: { code: "PES 79", gold: "4,290", price: "225 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   4: { code: "PES 104 v2", gold: "4,165", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   5: { code: "PES 105 v2", gold: "4,195", price: "240 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   6: { code: "PES 107 v2", gold: "4,175", price: "219 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   7: { code: "PES 108 v2", gold: "4,185", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   8: { code: "PES 109 v2", gold: "4,215", price: "249 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   9: { code: "PES 110 v2", gold: "4,195", price: "279 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   10: { code: "PES 111 v2", gold: "4,205", price: "239 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   11: { code: "PES 112 v2", gold: "4,415", price: "230 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   12: { code: "PES 113 v2", gold: "4,185", price: "229 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
+   13: { code: "PES 114 v2", gold: "4,220", price: "255 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
     
 };
-// สร้างการ์ด PES #1 - #8 และจัดเรียงอัตโนมัติ
+// สร้างการ์ด PES #1 - #13 และจัดเรียงอัตโนมัติ
 function generatePesCards() {
     const container = document.getElementById("pesIdGrid");
     if (!container) return;
     
     let items = [];
-    for (let i = 1; i <= 8; i++) {
+    for (let i = 1; i <= 13; i++) {
         const customImg = customPesImages[i];
         const data = pesDatabase[i] || {};
         
