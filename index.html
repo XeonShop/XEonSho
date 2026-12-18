@@ -397,6 +397,7 @@ function generatePesCards() {
 document.addEventListener("DOMContentLoaded", function() {
     generatePesCards();
     setupImageFallback();
+    renderTournamentBracket();
 });
 
 function setupImageFallback() {
@@ -593,6 +594,52 @@ function backToMaps() {
     document.getElementById("robloxMapGrid").style.display = "grid";
     document.getElementById("robloxPage").scrollIntoView({behavior: "smooth", block: "start"});
 }
+
+/* ==========================================================
+   ข้อมูลสายแข่งขัน (แก้ชื่อและรูปผู้เข้าแข่งขันตรงนี้ได้เลย)
+   ========================================================== */
+const BRACKET_PLAYERS = {
+    sf1a: { name: "ผู้เข้าแข่งขัน 1", img: "" },
+    sf1b: { name: "ผู้เข้าแข่งขัน 2", img: "" },
+    sf2a: { name: "ผู้เข้าแข่งขัน 3", img: "" },
+    sf2b: { name: "ผู้เข้าแข่งขัน 4", img: "" },
+    f1:   { name: "รอเข้ารอบชิง",   img: "" },
+    f2:   { name: "รอเข้ารอบชิง",   img: "" },
+    champ:{ name: "รอแชมป์",        img: "" }
+};
+
+function renderPlayerSlot(elId, key, isChampion) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const p = BRACKET_PLAYERS[key] || { name: "รอประกาศ", img: "" };
+    const safeImg = p.img || DEFAULT_NO_PRODUCT_IMG;
+    const avatarHtml = p.img
+        ? `<img src="${p.img}" alt="${p.name}" onclick="event.stopPropagation();zoomImage(this.src)" onerror="this.onerror=null;this.replaceWith(createFallbackAvatar('${p.name}'))">`
+        : `<div class="player-placeholder">${isChampion ? "👑" : "👤"}</div>`;
+    el.innerHTML = `
+        <div class="player-avatar">${avatarHtml}</div>
+        <div class="player-meta">
+            <span class="player-role">${isChampion ? "แชมป์ประจำกิจกรรม" : "ผู้เข้าแข่งขัน"}</span>
+            <strong class="player-name">${p.name}</strong>
+        </div>`;
+}
+
+function createFallbackAvatar(name) {
+    const d = document.createElement("div");
+    d.className = "player-placeholder";
+    d.textContent = (name || "?").trim().charAt(0) || "👤";
+    return d;
+}
+
+function renderTournamentBracket() {
+    renderPlayerSlot("slot-sf1a", "sf1a", false);
+    renderPlayerSlot("slot-sf1b", "sf1b", false);
+    renderPlayerSlot("slot-sf2a", "sf2a", false);
+    renderPlayerSlot("slot-sf2b", "sf2b", false);
+    renderPlayerSlot("slot-f1",   "f1",   false);
+    renderPlayerSlot("slot-f2",   "f2",   false);
+    renderPlayerSlot("slot-champ","champ",true);
+}
 </script>
 
 <style>
@@ -602,7 +649,6 @@ function backToMaps() {
 .gacha-box h2{color:#ffe000;font-size:35px;margin-bottom:12px;}
 .gacha-description{color:#ccc;line-height:1.8;margin-bottom:18px;}
 
-/* กล่องรายละเอียดกิจกรรมแบบใหม่ เป็นระเบียบและสวยขึ้น */
 .gacha-details{
   background:linear-gradient(180deg,rgba(16,28,21,.96),rgba(9,16,12,.96));
   border:1px solid rgba(248,215,122,.45);
@@ -613,70 +659,20 @@ function backToMaps() {
   margin-bottom:22px;
   box-shadow:inset 0 0 24px rgba(0,0,0,.35);
 }
-.gacha-details-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  padding-bottom:12px;
-  margin-bottom:14px;
-  border-bottom:1px solid rgba(248,215,122,.25);
-}
+.gacha-details-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(248,215,122,.25);}
 .gacha-details-head b{color:#f8d77a;font-size:20px;}
-.gacha-meta-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin-bottom:16px;
-}
-.gacha-meta-item{
-  background:#0b140f;
-  border:1px solid #294b38;
-  border-left:4px solid #198754;
-  border-radius:10px;
-  padding:10px 13px;
-  font-size:14px;
-}
+.gacha-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px;}
+.gacha-meta-item{background:#0b140f;border:1px solid #294b38;border-left:4px solid #198754;border-radius:10px;padding:10px 13px;font-size:14px;}
 .gacha-meta-item.full{grid-column:1/-1;border-left-color:#f8d77a;}
 .gacha-meta-item span{color:#91dcb0;font-weight:bold;display:block;font-size:12px;margin-bottom:2px;}
-.gacha-rules-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.gacha-rule-card{
-  background:#0d1812;
-  border:1px solid #294b38;
-  border-radius:12px;
-  padding:14px 16px;
-}
-.gacha-rule-card h4{
-  color:#f8d77a;
-  font-size:15px;
-  margin-bottom:8px;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
+.gacha-rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.gacha-rule-card{background:#0d1812;border:1px solid #294b38;border-radius:12px;padding:14px 16px;}
+.gacha-rule-card h4{color:#f8d77a;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
 .gacha-rule-card ul{padding-left:18px;color:#d6e6dc;font-size:14px;}
 .gacha-rule-card li{margin-bottom:5px;}
 .gacha-rule-card li:last-child{margin-bottom:0;}
-.gacha-note{
-  margin-top:14px;
-  padding:12px 14px;
-  border-radius:10px;
-  background:rgba(214,40,57,.14);
-  border:1px solid rgba(214,40,57,.55);
-  color:#ffe3e6;
-  font-size:14px;
-}
-.gacha-sign{
-  margin-top:14px;
-  text-align:right;
-  color:#f8d77a;
-  font-weight:bold;
-}
+.gacha-note{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(214,40,57,.14);border:1px solid rgba(214,40,57,.55);color:#ffe3e6;font-size:14px;}
+.gacha-sign{margin-top:14px;text-align:right;color:#f8d77a;font-weight:bold;}
 
 .gacha-rewards-title{color:#28c8ff;font-size:23px;margin:20px 0 15px;}
 .gacha-rewards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:25px;}
@@ -690,8 +686,120 @@ function backToMaps() {
 .gacha-buy{background:#ffe000;color:#000;}
 .gacha-guide{background:#28c8ff;color:#001018;}
 .gacha-buttons button:hover{transform:translateY(-3px);filter:brightness(1.15);}
+
+/* สายแข่งขัน Knockout แบบใส่รูปคน */
+.bracket-wrap{
+  background:radial-gradient(circle at 50% 0%,rgba(248,215,122,.16),transparent 55%),linear-gradient(180deg,#0e1b14,#080e0b);
+  border:1px solid rgba(248,215,122,.45);
+  border-radius:16px;
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.bracket-round-label{
+  font-size:12px;
+  color:#91dcb0;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+  text-align:center;
+  font-weight:bold;
+}
+.bracket-champion-box{display:flex;flex-direction:column;align-items:center;}
+.bracket-semi-row{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  position:relative;
+  padding-top:18px;
+}
+.bracket-semi-row::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:25%;
+  right:25%;
+  height:18px;
+  border-top:2px solid rgba(248,215,122,.75);
+  border-left:2px solid rgba(248,215,122,.75);
+  border-right:2px solid rgba(248,215,122,.75);
+  border-radius:10px 10px 0 0;
+}
+.bracket-semi-row::after{
+  content:"";
+  position:absolute;
+  top:-18px;
+  left:50%;
+  width:2px;
+  height:18px;
+  background:rgba(248,215,122,.75);
+  transform:translateX(-50%);
+}
+.bracket-pair{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  position:relative;
+  padding-top:18px;
+}
+.bracket-pair::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:25%;
+  right:25%;
+  height:18px;
+  border-top:2px solid rgba(40,200,255,.65);
+  border-left:2px solid rgba(40,200,255,.65);
+  border-right:2px solid rgba(40,200,255,.65);
+  border-radius:8px 8px 0 0;
+}
+.player-card{
+  background:#101d16;
+  border:1.5px solid #2e543f;
+  border-radius:12px;
+  padding:8px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  transition:.2s;
+}
+.player-card:hover{border-color:#f8d77a;transform:translateY(-2px);}
+.player-card.champion{
+  border:2px solid #f8d77a;
+  background:linear-gradient(145deg,#251d0b,#121a14);
+  box-shadow:0 0 22px rgba(248,215,122,.28);
+  padding:10px 14px;
+  min-width:210px;
+}
+.player-avatar{
+  width:46px;
+  height:46px;
+  border-radius:10px;
+  overflow:hidden;
+  flex-shrink:0;
+  border:1.5px solid rgba(248,215,122,.6);
+  background:#070c09;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.player-card.champion .player-avatar{width:54px;height:54px;border-radius:50%;}
+.player-avatar img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;}
+.player-placeholder{font-size:20px;color:#f8d77a;font-weight:bold;}
+.player-meta{min-width:0;display:flex;flex-direction:column;}
+.player-role{font-size:10px;color:#91dcb0;}
+.player-name{font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.player-card.champion .player-name{color:#f8d77a;font-size:15px;}
+
 @media(max-width:720px){
   .gacha-meta-grid,.gacha-rules-grid{grid-template-columns:1fr;}
+  .bracket-semi-row{grid-template-columns:1fr;gap:14px;padding-top:0;}
+  .bracket-semi-row::before,.bracket-semi-row::after{display:none;}
 }
 @media(max-width:650px){
   .gacha-box{padding:18px;}
@@ -700,6 +808,7 @@ function backToMaps() {
   .gacha-reward img{height:210px;}
   .gacha-reward h4{font-size:20px;}
   .gacha-buttons button{flex:1;padding:12px 8px;}
+  .player-card{flex-direction:column;text-align:center;gap:6px;}
 }
 </style>
 
@@ -810,26 +919,42 @@ function backToMaps() {
 </div>
 
 <div class="popup-bg" id="rankingPopup" role="dialog" aria-modal="true">
-  <div class="popup" style="width:min(550px,94vw);">
+  <div class="popup" style="width:min(780px,95vw);">
     <div class="popup-title">
       <h2>🏆 จับอันดับผู้เข้ารอบ</h2>
       <button class="close-button" onclick="closePopup('rankingPopup')">×</button>
     </div>
-    <div style="background:#101c15;border:1px solid #294b38;border-radius:12px;padding:16px;color:#ddd;line-height:2;">
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid #294b38;padding:6px 0;">
-        <span>🥇 อันดับ 1</span><span style="color:#f8d77a;font-weight:bold;">รอประกาศผล</span>
+
+    <div class="bracket-wrap">
+      <div class="bracket-champion-box">
+        <div class="bracket-round-label">👑 รอบชิงชนะเลิศ</div>
+        <div class="player-card champion" id="slot-champ"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid #294b38;padding:6px 0;">
-        <span>🥈 อันดับ 2</span><span style="color:#ccc;font-weight:bold;">รอประกาศผล</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;border-bottom:1px solid #294b38;padding:6px 0;">
-        <span>🥉 อันดับ 3</span><span style="color:#e6a15c;font-weight:bold;">รอประกาศผล</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;padding:6px 0;">
-        <span>🏅 อันดับ 4</span><span style="color:#91dcb0;font-weight:bold;">รอประกาศผล</span>
+
+      <div class="bracket-semi-row">
+        <div>
+          <div class="bracket-round-label">สาย A (รองชนะเลิศ)</div>
+          <div class="player-card" id="slot-f1"></div>
+          <div class="bracket-pair">
+            <div class="player-card" id="slot-sf1a"></div>
+            <div class="player-card" id="slot-sf1b"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="bracket-round-label">สาย B (รองชนะเลิศ)</div>
+          <div class="player-card" id="slot-f2"></div>
+          <div class="bracket-pair">
+            <div class="player-card" id="slot-sf2a"></div>
+            <div class="player-card" id="slot-sf2b"></div>
+          </div>
+        </div>
       </div>
     </div>
-    <p style="color:#aaa;font-size:13px;margin-top:12px;text-align:center;">ประกาศผลผู้เข้ารอบวันที่ 25 ธันวาคม 2026</p>
+
+    <p style="color:#aaa;font-size:13px;margin-top:12px;text-align:center;">
+      คัดเลือก 4 คน วันที่ 25 ธ.ค. 2026 • แข่งขันชิงแชมป์ วันที่ 27 ธ.ค. 2026 (คลิกที่รูปเพื่อขยาย)
+    </p>
   </div>
 </div>
 
@@ -968,4 +1093,4 @@ footer:after{content:" ❄ Merry Christmas & Happy New Year ❄ ";display:block;
 
 </body>
 </html>
-```[cite: 3, 4]
+```[cite: 5, 6]
