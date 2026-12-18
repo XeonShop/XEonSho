@@ -601,8 +601,83 @@ function backToMaps() {
 .gacha-label{display:inline-block;padding:8px 18px;background:#ffe000;color:#000;border-radius:30px;font-weight:bold;margin-bottom:15px;}
 .gacha-box h2{color:#ffe000;font-size:35px;margin-bottom:12px;}
 .gacha-description{color:#ccc;line-height:1.8;margin-bottom:18px;}
-.gacha-details{background:#111820;border:1px solid #444;border-radius:12px;padding:16px;color:#ddd;line-height:2;margin-bottom:20px;}
-.gacha-details b{color:#28c8ff;}
+
+/* กล่องรายละเอียดกิจกรรมแบบใหม่ เป็นระเบียบและสวยขึ้น */
+.gacha-details{
+  background:linear-gradient(180deg,rgba(16,28,21,.96),rgba(9,16,12,.96));
+  border:1px solid rgba(248,215,122,.45);
+  border-radius:16px;
+  padding:20px;
+  color:#e7f2eb;
+  line-height:1.75;
+  margin-bottom:22px;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.35);
+}
+.gacha-details-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:12px;
+  margin-bottom:14px;
+  border-bottom:1px solid rgba(248,215,122,.25);
+}
+.gacha-details-head b{color:#f8d77a;font-size:20px;}
+.gacha-meta-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:16px;
+}
+.gacha-meta-item{
+  background:#0b140f;
+  border:1px solid #294b38;
+  border-left:4px solid #198754;
+  border-radius:10px;
+  padding:10px 13px;
+  font-size:14px;
+}
+.gacha-meta-item.full{grid-column:1/-1;border-left-color:#f8d77a;}
+.gacha-meta-item span{color:#91dcb0;font-weight:bold;display:block;font-size:12px;margin-bottom:2px;}
+.gacha-rules-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.gacha-rule-card{
+  background:#0d1812;
+  border:1px solid #294b38;
+  border-radius:12px;
+  padding:14px 16px;
+}
+.gacha-rule-card h4{
+  color:#f8d77a;
+  font-size:15px;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.gacha-rule-card ul{padding-left:18px;color:#d6e6dc;font-size:14px;}
+.gacha-rule-card li{margin-bottom:5px;}
+.gacha-rule-card li:last-child{margin-bottom:0;}
+.gacha-note{
+  margin-top:14px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:rgba(214,40,57,.14);
+  border:1px solid rgba(214,40,57,.55);
+  color:#ffe3e6;
+  font-size:14px;
+}
+.gacha-sign{
+  margin-top:14px;
+  text-align:right;
+  color:#f8d77a;
+  font-weight:bold;
+}
+
 .gacha-rewards-title{color:#28c8ff;font-size:23px;margin:20px 0 15px;}
 .gacha-rewards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:25px;}
 .gacha-reward{background:#101010;border:2px solid #444;border-radius:14px;padding:18px;text-align:center;min-width:0;transition:.2s;}
@@ -615,6 +690,9 @@ function backToMaps() {
 .gacha-buy{background:#ffe000;color:#000;}
 .gacha-guide{background:#28c8ff;color:#001018;}
 .gacha-buttons button:hover{transform:translateY(-3px);filter:brightness(1.15);}
+@media(max-width:720px){
+  .gacha-meta-grid,.gacha-rules-grid{grid-template-columns:1fr;}
+}
 @media(max-width:650px){
   .gacha-box{padding:18px;}
   .gacha-box h2{font-size:27px;}
@@ -630,37 +708,64 @@ function backToMaps() {
     <div class="gacha-label">🎄 CHRISTMAS GIVEAWAY</div>
     <h2>🎁 กิจกรรมแจกไอดี XEON FINNIX</h2>
     <p class="gacha-description">ร่วมสนุกกับกิจกรรมแจกไอดีจากร้าน Xeon Finnix ลุ้นรับไอดีเกมฟรีตามเงื่อนไขของกิจกรรม</p>
+
     <div class="gacha-details">
-      <b>🎉 รายละเอียดกิจกรรมแจกไอดี</b><br>
-      🎮 จำนวนไอดี : แจกไอดีฟรี 1 ตัวเท่านั้น<br>
-      💰 ค่าเข้าร่วม : ฟรี <br>
-      🎁 ของรางวัล : รางวัลใหญ่ไอดีเกมตามรูปด้านล่าง<br>
-      ⭐ รายละเอียดไอดี : ไอดีไม่สะอาดติด อีเมล ระบบแอนดรอย (ผู้ชนะได้ไอดีไปไม่ต้องกลัวเรื่องเข้าซ้อนเพราะเมลตาย)<br><br>
-      📌 1. กติกาการเข้าร่วมกิจกรรม<br>
-      สร้างคลิปวิดีโอแนวตลก เฮฮา หรือสร้างสรรค์ โดยมีเนื้อหาเกี่ยวกับร้าน Xeon Finnix<br>
-      ใส่แฮชแท็ก #XeonFinnixกิจกรรมคริสต์มาส<br>
-      แท็กบัญชีร้านของเราในคลิปวิดีโอ<br>
-      📌 2. การคัดเลือกผู้เข้ารอบ (วันที่ 25 ธันวาคม 2026)<br>
-      ทางร้านจะคัดเลือกผู้เข้ารอบทั้งหมด 4 คน โดยแบ่งเป็น<br>
-      - 2 คน จากคลิปที่ทางร้านชื่นชอบมากที่สุด<br>
-      - 2 คน จากผู้ที่มียอดเข้าชมวิดีโอและยอดกดถูกใจสูงที่สุด<br>
-      ผู้ที่ได้รับเลือกทั้ง 4 คน จะได้สิทธิ์เข้าสู่การแข่งขันในรอบต่อไป<br>
-      📌 3. การแข่งขันรอบชิงแชมป์ (วันที่ 27 ธันวาคม 2026)<br>
-      ผู้ผ่านเข้ารอบทั้ง 4 คน จะต้องเข้าร่วมการแข่งขันเกม PES โดยใช้ระบบการแข่งขันแบบ แพ้คัดออก (Knockout)<br>
-      ผู้ชนะจะได้ผ่านเข้าสู่รอบถัดไป ผู้แพ้จะตกรอบทันที แข่งขันต่อไปจนกว่าจะได้ผู้ชนะเลิศประจำกิจกรรม<br>
-      📌 4. กติกาพิเศษในการแข่งขัน<br>
-      เพื่อป้องกันความเหลื่อมล้ำด้านความแข็งแกร่งของนักเตะและทีมที่ใช้ในการแข่งขัน<br>
-      ผู้เข้าแข่งขันทุกคนจะต้องใช้ทีม Manchester United (แมนเชสเตอร์ ยูไนเต็ด) เท่านั้น<br>
-      กติกานี้จะเริ่มใช้ตั้งแต่รอบ 4 คน ไปจนถึงรอบชิงชนะเลิศ<br><br>
-      ⚠️ ผู้เข้าแข่งขันทุกคนต้องปฏิบัติตามกติกาที่กำหนดอย่างเคร่งครัด เพื่อให้การแข่งขันเป็นไปอย่างยุติธรรม<br>
-      ขอให้ทุกคนสนุกกับกิจกรรม และขอให้โชคดี! ❤️🎄<br>
-      จากร้าน Xeon Finnix
+      <div class="gacha-details-head">
+        <b>🎉 รายละเอียดกิจกรรมแจกไอดี</b>
+      </div>
+
+      <div class="gacha-meta-grid">
+        <div class="gacha-meta-item"><span>🎮 จำนวนไอดี</span>แจกไอดีฟรี 1 ตัวเท่านั้น</div>
+        <div class="gacha-meta-item"><span>💰 ค่าเข้าร่วม</span>ฟรี</div>
+        <div class="gacha-meta-item full"><span>🎁 ของรางวัล</span>รางวัลใหญ่ไอดีเกมตามรูปด้านล่าง</div>
+        <div class="gacha-meta-item full"><span>⭐ รายละเอียดไอดี</span>ไอดีไม่สะอาดติด อีเมล ระบบแอนดรอย (ผู้ชนะได้ไอดีไปไม่ต้องกลัวเรื่องเข้าซ้อนเพราะเมลตาย)</div>
+      </div>
+
+      <div class="gacha-rules-grid">
+        <div class="gacha-rule-card">
+          <h4>📌 1. กติกาการเข้าร่วมกิจกรรม</h4>
+          <ul>
+            <li>สร้างคลิปวิดีโอแนวตลก เฮฮา หรือสร้างสรรค์ โดยมีเนื้อหาเกี่ยวกับร้าน Xeon Finnix</li>
+            <li>ใส่แฮชแท็ก <b>#XeonFinnixกิจกรรมคริสต์มาส</b></li>
+            <li>แท็กบัญชีร้านของเราในคลิปวิดีโอ</li>
+          </ul>
+        </div>
+
+        <div class="gacha-rule-card">
+          <h4>📌 2. การคัดเลือกผู้เข้ารอบ (25 ธ.ค. 2026)</h4>
+          <ul>
+            <li>คัดเลือกทั้งหมด 4 คน</li>
+            <li>2 คน จากคลิปที่ทางร้านชื่นชอบมากที่สุด</li>
+            <li>2 คน จากยอดเข้าชมและยอดกดถูกใจสูงสุด</li>
+          </ul>
+        </div>
+
+        <div class="gacha-rule-card">
+          <h4>📌 3. รอบชิงแชมป์ (27 ธ.ค. 2026)</h4>
+          <ul>
+            <li>แข่งขันเกม PES แบบแพ้คัดออก (Knockout)</li>
+            <li>ผู้ชนะเข้ารอบถัดไป ผู้แพ้ตกรอบทันทีจนได้ผู้ชนะเลิศ</li>
+          </ul>
+        </div>
+
+        <div class="gacha-rule-card">
+          <h4>📌 4. กติกาพิเศษในการแข่งขัน</h4>
+          <ul>
+            <li>ใช้ทีม <b>Manchester United</b> เท่านั้น</li>
+            <li>เริ่มใช้ตั้งแต่รอบ 4 คนจนถึงรอบชิงชนะเลิศ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gacha-note">
+        ⚠️ ผู้เข้าแข่งขันทุกคนต้องปฏิบัติตามกติกาที่กำหนดอย่างเคร่งครัด เพื่อให้การแข่งขันเป็นไปอย่างยุติธรรม
+      </div>
+      <div class="gacha-sign">ขอให้ทุกคนสนุกกับกิจกรรม และขอให้โชคดี! ❤️🎄 — จากร้าน Xeon Finnix</div>
     </div>
 
     <h3 class="gacha-rewards-title">🏆 รางวัลใหญ่</h3>
     <div class="gacha-rewards">
       <div class="gacha-reward">
-        <!-- 👇 ใส่ชื่อไฟล์รูปภาพกิจกรรมแจกไอดีตรง src="..." ด้านล่างนี้ครับ -->
         <img
           src="958280809_1644993436839694_495729450568343140_n.jpg"
           alt="รางวัลใหญ่"
@@ -671,7 +776,6 @@ function backToMaps() {
       </div>
     </div>
 
-    <!-- ปุ่มดูคลิปสอนเล่น และปุ่มจับอันดับ (ลบคำว่า ร่วมกิจกรรม ออกแล้ว) -->
     <div class="gacha-buttons">
       <button class="gacha-guide" onclick="openPopup('gachaGuidePopup')">
         🎬 คลิปสอนเล่น
@@ -683,7 +787,6 @@ function backToMaps() {
   </div>
 </section>
 
-<!-- ป๊อปอัพคลิปสอนเล่น -->
 <div class="popup-bg" id="gachaGuidePopup" role="dialog" aria-modal="true">
   <div class="popup" style="width:min(760px,94vw);">
     <div class="popup-title">
@@ -706,7 +809,6 @@ function backToMaps() {
   </div>
 </div>
 
-<!-- ป๊อปอัพจับอันดับ -->
 <div class="popup-bg" id="rankingPopup" role="dialog" aria-modal="true">
   <div class="popup" style="width:min(550px,94vw);">
     <div class="popup-title">
@@ -779,8 +881,8 @@ footer span{color:var(--xmas-gold);}
 .gacha-box{border-color:var(--xmas-gold);background:radial-gradient(circle at 85% 12%,rgba(201,52,66,.18),transparent 36%),radial-gradient(circle at 10% 90%,rgba(25,135,84,.18),transparent 38%),linear-gradient(125deg,#101b14,#080d0a);box-shadow:0 0 24px rgba(25,135,84,.12);}
 .gacha-label{background:var(--xmas-red);color:#fff;}
 .gacha-box h2,.gacha-reward h4{color:var(--xmas-gold);}
-.gacha-details,.gacha-reward{background:#101c15;border-color:#294b38;}
-.gacha-details b,.gacha-reward p{color:#91dcb0;}
+.gacha-reward{background:#101c15;border-color:#294b38;}
+.gacha-reward p{color:#91dcb0;}
 .gacha-reward:hover{border-color:var(--xmas-gold);}
 .gacha-buy{background:var(--xmas-red);color:#fff;}
 .gacha-guide{background:var(--xmas-green);color:#fff;}
@@ -866,4 +968,4 @@ footer:after{content:" ❄ Merry Christmas & Happy New Year ❄ ";display:block;
 
 </body>
 </html>
-```[cite: 1]
+```[cite: 3, 4]
