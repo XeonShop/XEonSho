@@ -138,6 +138,15 @@ footer span{color:#ffe000;}
   .popup{padding:16px;}
   .detail-content-grid{grid-template-columns:1fr;}
 }
+
+.restock{position:relative;margin-bottom:24px;padding:34px 18px 28px;text-align:center;border:2px solid #ffe000;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(90deg,#ffffff06 0 70px,transparent 70px 140px),radial-gradient(ellipse at 50% 0,#28c8ff40,transparent 65%),#080b10;}
+.restock h3{font-size:clamp(22px,4vw,32px);color:#ffe000;}
+.restock p{margin-top:8px;color:#ccc;line-height:1.6;}
+.restock-clock{display:flex;justify-content:center;gap:clamp(6px,2vw,16px);margin-top:22px;}
+.restock-unit{width:118px;min-width:0;flex:0 1 118px;padding:14px 4px 10px;background:#000;border:1px solid #28c8ff;border-radius:12px;box-shadow:0 0 18px #28c8ff33;}
+.restock-unit b{display:block;font-size:clamp(32px,9vw,62px);line-height:1;font-variant-numeric:tabular-nums;}
+.restock-unit span{display:block;margin-top:8px;font-size:13px;color:#28c8ff;}
+.restock.is-open .restock-clock{display:none;}
 </style>
 </head>
 <body>
@@ -313,6 +322,16 @@ footer span{color:#ffe000;}
   <div class="game-page-header">
     <h2>PES <span>ไอดี</span></h2>
     <button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button>
+  </div>
+  <div class="restock" id="restock">
+    <h3 id="restockTitle">เติมของล็อตใหม่ในอีก</h3>
+    <div class="restock-clock" role="timer">
+      <div class="restock-unit"><b id="rsD">00</b><span>วัน</span></div>
+      <div class="restock-unit"><b id="rsH">00</b><span>ชั่วโมง</span></div>
+      <div class="restock-unit"><b id="rsM">00</b><span>นาที</span></div>
+      <div class="restock-unit"><b id="rsS">00</b><span>วินาที</span></div>
+    </div>
+    <p id="restockNote">วันอาทิตย์ที่ 27 ธันวาคม 2569 เวลา 22:00 น. (เวลาไทย)</p>
   </div>
   <div class="id-grid" id="pesIdGrid"></div>
 </section>
@@ -1038,6 +1057,29 @@ footer span{color:var(--xmas-gold);}
     resize();
     animate();
 })();
+
+// เวลาเติมของล็อตใหม่ (+07:00 = เวลาไทย) ล็อตต่อไปแก้บรรทัดนี้ และข้อความใน #restockNote
+const RESTOCK_AT = new Date("2026-12-27T22:00:00+07:00").getTime();
+let restockTimer;
+
+function updateRestock() {
+    const left = Math.max(0, Math.ceil((RESTOCK_AT - Date.now()) / 1000));
+    const parts = {
+        rsD: Math.floor(left / 86400),
+        rsH: Math.floor(left / 3600) % 24,
+        rsM: Math.floor(left / 60) % 60,
+        rsS: left % 60
+    };
+    for (const id in parts) document.getElementById(id).textContent = String(parts[id]).padStart(2, "0");
+    if (left === 0) {
+        document.getElementById("restock").classList.add("is-open");
+        document.getElementById("restockTitle").textContent = "เติมของล็อตใหม่แล้ว!";
+        document.getElementById("restockNote").textContent = "ทักแอดมินที่ช่องทางการติดต่อได้เลย";
+        clearInterval(restockTimer);
+    }
+}
+restockTimer = setInterval(updateRestock, 1000);
+updateRestock();
 </script>
 
 <style id="xeon-christmas-extra-decor">
