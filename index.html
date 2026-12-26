@@ -23,9 +23,12 @@ header{min-height:80px;background:#080808;border-bottom:2px solid #ffe000;positi
 .menu{display:flex;gap:5px;}
 .menu button{border:0;background:transparent;color:white;padding:10px;font-size:15px;font-weight:bold;}
 .menu button:hover{color:#ffe000;}
-.search-box{display:none;position:absolute;right:3%;top:72px;width:320px;max-width:94vw;padding:12px;background:#101010;border:2px solid #28c8ff;border-radius:12px;box-shadow:0 10px 30px #000;}
-.search-box input{width:100%;padding:12px;background:#050505;border:1px solid #444;border-radius:8px;color:white;outline:none;}
-.search-box button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;background:#ffe000;color:#000;font-weight:bold;}
+.search-box{display:none;position:absolute;right:3%;top:72px;width:260px;max-width:94vw;padding:12px;background:#101010;border:2px solid #28c8ff;border-radius:12px;box-shadow:0 10px 30px #000;z-index:1100;}
+.search-box .winner-menu-title{color:#ffe000;font-weight:bold;font-size:15px;text-align:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #294b38;}
+.search-box button{width:100%;margin-top:8px;padding:11px;border:0;border-radius:8px;background:#ffe000;color:#000;font-weight:bold;transition:.2s;}
+.search-box button:first-of-type{margin-top:0;}
+.search-box button:hover{filter:brightness(1.12);transform:translateY(-1px);}
+.search-box button.go-event-btn{background:linear-gradient(135deg,#11683d,#20985b);color:#fff;}
 .hero{width:1100px;max-width:94%;min-height:330px;margin:35px auto;border:2px solid #28c8ff;border-radius:18px;background:radial-gradient(circle at 80% 20%,#ffe00025,transparent 30%),linear-gradient(120deg,#080808,#111820);display:flex;align-items:center;}
 .hero-content{padding:45px;}
 .badge{display:inline-block;padding:7px 18px;margin-bottom:15px;border:1px solid #ffe000;border-radius:30px;color:#ffe000;font-weight:bold;}
@@ -155,16 +158,17 @@ footer span{color:#ffe000;}
   <div class="navbar">
     <img src="Screenshot 2026-10-22 180144.png" class="logo" alt="Xeon Finnix" onclick="zoomImage(this.src)">
     <div class="logo-name">Xeon<span>Finnix</span></div>
-    <button class="search-button" type="button" onclick="toggleSearch()" aria-label="ค้นหาสินค้า">🔍</button>
+    <button class="search-button" type="button" onclick="toggleWinnerMenu()" aria-label="ผู้ชนะกิจกรรม" title="ผู้ชนะกิจกรรม">👑</button>
     <button class="mobile-menu-button" id="mobileMenuButton" type="button" onclick="toggleMobileMenu()" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
     <nav class="menu">
       <button type="button" onclick="goProducts()">🛒 สินค้า</button>
       <button type="button" onclick="openPopup('guidePopup')">📖 วิธีซื้อสินค้า</button>
       <button type="button" onclick="openPopup('contactPopup')">📞 ช่องทางการติดต่อ</button>
     </nav>
-    <div class="search-box" id="searchBox">
-      <input id="searchInput" type="text" placeholder="ค้นหาสินค้า..." aria-label="ค้นหาสินค้า">
-      <button type="button" onclick="searchProduct()">ค้นหา</button>
+    <div class="search-box" id="winnerMenuBox">
+      <div class="winner-menu-title">👑 ผู้ชนะกิจกรรม</div>
+      <button type="button" onclick="openWinnerNames()">🏆 ดูชื่อผู้ชนะ</button>
+      <button type="button" class="go-event-btn" onclick="goToEvent()">🎁 ไปที่กิจกรรม</button>
     </div>
   </div>
 </header>
@@ -324,7 +328,7 @@ footer span{color:#ffe000;}
     <button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button>
   </div>
   <div class="restock" id="restock">
-    <h3 id="restockTitle">ถ้าล็อตนี้หมดร้านขออนุญาตร้านก่อนนะครับ</h3>
+    <h3 id="restockTitle">ถ้าล็อตนี้หมดร้านขออนุญาตพักก่อนนะครับ</h3>
     <p id="restockSubtext" style="color:#ffe9a6;font-weight:bold;font-size:18px;margin-top:6px;">
       เติมของล็อตครั้งใหญ่ในอีก วันที่ 15 มกราคม
     </p>
@@ -462,33 +466,29 @@ function closeZoom() {
     document.getElementById("zoomModal").style.display = "none";
 }
 
-function toggleSearch() {
-    const box = document.getElementById("searchBox");
-    const input = document.getElementById("searchInput");
-    const isOpen = box.style.display === "block";
-    box.style.display = isOpen ? "none" : "block";
-    if (!isOpen) input.focus();
-}
-
-function searchProduct() {
-    const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
-    const products = document.querySelectorAll(".product");
-    let visibleCount = 0;
-    products.forEach(function(product) {
-        const name = (product.dataset.name || product.innerText || "").toLowerCase();
-        const matches = !keyword || name.includes(keyword);
-        product.style.display = matches ? "" : "none";
-        if (matches) visibleCount++;
-    });
-    showHome();
-    document.getElementById("products").scrollIntoView({behavior:"smooth"});
+function toggleWinnerMenu() {
+    const box = document.getElementById("winnerMenuBox");
+    if (!box) return;
+    box.style.display = box.style.display === "block" ? "none" : "block";
     closeMobileMenu();
-    if (keyword && visibleCount === 0) alert("ไม่พบสินค้าที่ค้นหา ลองใช้คำค้นอื่นได้เลยครับ");
 }
 
-document.getElementById("searchInput").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") searchProduct();
-});
+function openWinnerNames() {
+    const box = document.getElementById("winnerMenuBox");
+    if (box) box.style.display = "none";
+    openPopup("rankingPopup");
+}
+
+function goToEvent() {
+    const box = document.getElementById("winnerMenuBox");
+    if (box) box.style.display = "none";
+    showHome();
+    setTimeout(function() {
+        const gacha = document.getElementById("gacha");
+        if (gacha) gacha.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+    closeMobileMenu();
+}
 
 function toggleMobileMenu() {
     const menu = document.querySelector(".menu");
@@ -557,7 +557,8 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         document.querySelectorAll(".popup-bg").forEach(popup => popup.style.display = "none");
         closeZoom();
-        document.getElementById("searchBox").style.display = "none";
+        const box = document.getElementById("winnerMenuBox");
+        if (box) box.style.display = "none";
         closeMobileMenu();
     }
 });
