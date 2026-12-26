@@ -324,14 +324,17 @@ footer span{color:#ffe000;}
     <button class="back-button" onclick="showHome()">← กลับหน้าหลัก</button>
   </div>
   <div class="restock" id="restock">
-    <h3 id="restockTitle">เติมของล็อตใหม่ในอีก</h3>
+    <h3 id="restockTitle">ถ้าล็อตนี้หมดร้านขออนุญาตร้านก่อนนะครับ</h3>
+    <p id="restockSubtext" style="color:#ffe9a6;font-weight:bold;font-size:18px;margin-top:6px;">
+      เติมของล็อตครั้งใหญ่ในอีก วันที่ 15 มกราคม
+    </p>
     <div class="restock-clock" role="timer">
       <div class="restock-unit"><b id="rsD">00</b><span>วัน</span></div>
       <div class="restock-unit"><b id="rsH">00</b><span>ชั่วโมง</span></div>
       <div class="restock-unit"><b id="rsM">00</b><span>นาที</span></div>
       <div class="restock-unit"><b id="rsS">00</b><span>วินาที</span></div>
     </div>
-    <p id="restockNote">วันอาทิตย์ที่ 27 ธันวาคม 2569 เวลา 22:00 น. (เวลาไทย)</p>
+    <p id="restockNote">วันศุกร์ที่ 15 มกราคม 2570 เวลา 22:00 น. (เวลาไทย)</p>
   </div>
   <div class="id-grid" id="pesIdGrid"></div>
 </section>
@@ -349,14 +352,12 @@ footer span{color:#ffe000;}
 const DEFAULT_NO_PRODUCT_IMG = "Screenshot 2026-10-22 094639.png";
 
 const customPesImages = {
-  
   1: "PES_26_v2.webp",
   2: "PES_27.webp",
   3: "PES_38.webp",
   4: "PES_76_v2.webp",
   5: "PES_82_v2.webp",
-  6: "PES_86_v2.webp",
-  
+  6: "PES_86_v2.webp"
 };
 
 const pesDatabase = {
@@ -365,8 +366,7 @@ const pesDatabase = {
   3: { code: "PES_38", gold: "4,375", price: "209 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
   4: { code: "PES_76_v2", gold: "4,870", price: "249 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
   5: { code: "PES_82_v2", gold: "4,570", price: "259 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-  6: { code: "PES_86_v2", gold: "4,440", price: "279 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" },
-  
+  6: { code: "PES_86_v2", gold: "4,440", price: "279 ฿", features: "- ไอดีสะอาด\n- ไทยแท้\n- ระบบ AD\n- ล็อก 10" }
 };
 
 function generatePesCards() {
@@ -603,9 +603,6 @@ function backToMaps() {
     document.getElementById("robloxPage").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
-/* ==========================================================
-   ข้อมูลสายแข่งขัน (แก้ชื่อและรูปผู้เข้าแข่งขันตรงนี้ได้เลย)
-   ========================================================== */
 const BRACKET_PLAYERS = {
     sf1a: { name: "ผู้เข้าแข่งขัน 1", img: "" },
     sf1b: { name: "ผู้เข้าแข่งขัน 2", img: "" },
@@ -620,7 +617,6 @@ function renderPlayerSlot(elId, key, isChampion) {
     const el = document.getElementById(elId);
     if (!el) return;
     const p = BRACKET_PLAYERS[key] || { name: "รอประกาศ", img: "" };
-    const safeImg = p.img || DEFAULT_NO_PRODUCT_IMG;
     const avatarHtml = p.img
         ? `<img src="${p.img}" alt="${p.name}" onclick="event.stopPropagation();zoomImage(this.src)" onerror="this.onerror=null;this.replaceWith(createFallbackAvatar('${p.name}'))">`
         : `<div class="player-placeholder">${isChampion ? "👑" : "👤"}</div>`;
@@ -695,7 +691,6 @@ function renderTournamentBracket() {
 .gacha-guide{background:#28c8ff;color:#001018;}
 .gacha-buttons button:hover{transform:translateY(-3px);filter:brightness(1.15);}
 
-/* สายแข่งขัน Knockout แบบใส่รูปคน */
 .bracket-wrap{
   background:radial-gradient(circle at 50% 0%,rgba(248,215,122,.16),transparent 55%),linear-gradient(180deg,#0e1b14,#080e0b);
   border:1px solid rgba(248,215,122,.45);
@@ -834,7 +829,7 @@ function renderTournamentBracket() {
       <div class="gacha-meta-grid">
         <div class="gacha-meta-item"><span>🎮 จำนวนไอดี</span>แจกไอดีฟรี 1 ตัวเท่านั้น</div>
         <div class="gacha-meta-item"><span>💰 ค่าเข้าร่วม</span>ฟรี</div>
-        <div class="gacha-meta-item full"><span>🎁 ของรางวัล</span>รางวัลใหญ่ไอดีเกมตามรูปด้านล่าง</div>
+        <div class="gacha-meta-item full"><span>🎁 ของรางวัล</span>รางวัลผู้ชนะไอดีเปสตามรูปด้านล่าง</div>
         <div class="gacha-meta-item full"><span>⭐ รายละเอียดไอดี</span>ไอดีไม่สะอาดติด อีเมล ระบบแอนดรอย (ผู้ชนะได้ไอดีไปไม่ต้องกลัวเรื่องเข้าซ้อนเพราะเมลตาย)</div>
       </div>
 
@@ -880,15 +875,16 @@ function renderTournamentBracket() {
       <div class="gacha-sign">ขอให้ทุกคนสนุกกับกิจกรรม และขอให้โชคดี! ❤️🎄 — จากร้าน Xeon Finnix</div>
     </div>
 
-    <h3 class="gacha-rewards-title">🏆 รางวัลใหญ่</h3>
+    <h3 class="gacha-rewards-title">🏆 รางวัลผู้ชนะไอดีเปส</h3>
     <div class="gacha-rewards">
       <div class="gacha-reward">
+        <!-- ช่องใส่รูป: แก้ชื่อไฟล์ใน src="..." ได้เลย -->
         <img
-          src="958280809_1644993436839694_495729450568343140_n.jpg"
-          alt="รางวัลใหญ่"
+          src="958085804_1199448799103880_3026891765281744600_n.jpg"
+          alt="รางวัลผู้ชนะไอดีเปส"
           onclick="zoomImage(this.src)"
         >
-        <h4>รางวัลใหญ่</h4>
+        <h4>รางวัลผู้ชนะไอดีเปส</h4>
         <p>ไอดีแจกฟรี</p>
       </div>
     </div>
@@ -1070,8 +1066,8 @@ footer span{color:var(--xmas-gold);}
     animate();
 })();
 
-// เวลาเติมของล็อตใหม่ (+07:00 = เวลาไทย) ล็อตต่อไปแก้บรรทัดนี้ และข้อความใน #restockNote
-const RESTOCK_AT = new Date("2026-12-27T22:00:00+07:00").getTime();
+// เวลาเติมของล็อตใหม่ (+07:00 = เวลาไทย)
+const RESTOCK_AT = new Date("2027-01-15T22:00:00+07:00").getTime();
 let restockTimer;
 
 function updateRestock() {
@@ -1124,4 +1120,3 @@ footer:after{content:" ❄ Merry Christmas & Happy New Year ❄ ";display:block;
 
 </body>
 </html>
-```[cite: 5, 6]
